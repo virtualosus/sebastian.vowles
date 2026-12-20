@@ -29,4 +29,4 @@ The Content Authorship-Generation (CAG) continuum is a five-stage framework that
 
 A particularly significant boundary falls between stages where content can be checked before it reaches someone and stages where it's generated at runtime, with no chance for review. The framework gives developers, platforms, policymakers and users a common language for talking about that difference.
 
-The framework was presented as a poster at CHI 2026 in Barcelona. It started as a way of classifying extended reality experiences, alongside the established Reality-Virtuality continuum, and has since grown into a framework that applies across XR, games, social media and creative tools.
+The framework was published as an extended abstract at CHI 2026 in Barcelona. It started as a way of classifying extended reality experiences, alongside the established Reality-Virtuality continuum, and has since grown into a framework that applies across XR, games, social media and creative tools.
