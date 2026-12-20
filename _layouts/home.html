@@ -34,7 +34,7 @@ layout: default
 {% endif %}
 
 <div class="home-grid">
-  <a class="lead{% if lead_img %} lead--image{% endif %}" href="{{ lead_url | relative_url }}">
+  <a class="lead{% if lead_img and lead.collection == "projects" %} lead--square{% elsif lead_img %} lead--image{% endif %}" href="{{ lead_url | relative_url }}">
     {% include art.html item=lead image=lead_img size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>

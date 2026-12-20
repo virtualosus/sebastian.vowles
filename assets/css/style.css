@@ -490,3 +490,25 @@ blockquote {
 }
 .pub { scroll-margin-top: 24px; }
 .pub:target { background: #FBEFD5; box-shadow: -16px 0 0 #FBEFD5, 16px 0 0 #FBEFD5; border-left: 0; }
+
+/* ── Square images (projects and publications) ───────────── */
+.art--thumb, .art--square { min-height: 0; aspect-ratio: 1; }
+.art--thumb { width: 100%; }
+.art--image { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line); }
+.art--image img { border-radius: 4px; }
+.art--thumb .art-sun { width: 80%; }
+.index-list--thumbs a { grid-template-columns: 64px 120px minmax(0, 1fr) auto; align-items: start; }
+.index-list--thumbs .index-num { padding-top: 4px; }
+.lead--square { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.lead--square .art { min-height: 0; aspect-ratio: 1; }
+.item-head--square { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: end; }
+.item-head--square .item-head-art { align-self: center; }
+.pub { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+@media (max-width: 640px) {
+  .index-list--thumbs a { grid-template-columns: 40px 72px minmax(0, 1fr); }
+  .index-list--thumbs .index-meta { grid-column: 3; }
+  .lead--square { grid-template-columns: minmax(0, 1fr); }
+  .item-head--square { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .item-head--square .item-head-art { width: 60%; max-width: 260px; order: -1; }
+  .pub { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+}

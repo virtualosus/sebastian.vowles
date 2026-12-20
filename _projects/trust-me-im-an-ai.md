@@ -5,6 +5,8 @@ summary: >-
   how much people believe what an AI tells them when it's face to face.
 year: 2026
 date: 2026-06-11
+image: /assets/images/projects/trust-me-im-an-ai.jpg
+image_alt: "A visitor in a VR headset at the Trust Me, I'm an AI stand at Glasgow Science Festival, with the AI journalist on the laptop screen beside her"
 art: a
 role: Lead researcher and developer
 with: Dr Pejman Saeghe, University of Strathclyde

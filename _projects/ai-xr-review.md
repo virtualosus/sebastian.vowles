@@ -6,6 +6,8 @@ summary: >-
   evaluated. Accepted to CHI 2027.
 year: 2027
 date: 2026-12-18
+image: /assets/images/projects/ai-xr-review.png
+image_alt: "CHI 2027 Pittsburgh logo"
 art: b
 role: Lead author
 with: Cosmin Pascariu and Professor Radu-Daniel Vatavu (Ștefan cel Mare University of Suceava), and Dr Pejman Saeghe (University of Strathclyde)

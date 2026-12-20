@@ -2,15 +2,17 @@
 layout: default
 ---
 <article class="item">
-  <header class="item-head">
-    <p class="kicker">Project{% if page.year %} · {{ page.year }}{% endif %}</p>
-    <h1 class="page-title">{{ page.title }}</h1>
-    {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+  <header class="item-head item-head--square">
+    <div class="item-head-text">
+      <p class="kicker">Project{% if page.year %} · {{ page.year }}{% endif %}</p>
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+    </div>
+    <div class="item-head-art">{% include art.html item=page size="square" %}</div>
   </header>
 
   <div class="item-grid">
     <div class="item-body">
-      {% include art.html item=page size="wide" %}
       {{ content }}
     </div>
     <aside class="item-meta">

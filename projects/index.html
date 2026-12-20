@@ -5,11 +5,12 @@ kicker: Projects
 intro: Research studies, frameworks and XR builds, newest first.
 ---
 {%- assign projects = site.projects | sort: "date" | reverse -%}
-<ol class="index-list">
+<ol class="index-list index-list--thumbs">
   {% for p in projects %}
   <li>
     <a href="{{ p.url | relative_url }}">
       <span class="index-num" aria-hidden="true"></span>
+      <span class="index-thumb">{% include art.html item=p size="thumb" %}</span>
       <span class="index-body">
         <span class="index-title">{{ p.title }}</span>
         <span class="index-summary">{{ p.summary }}</span>

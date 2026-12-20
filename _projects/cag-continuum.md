@@ -5,6 +5,8 @@ summary: >-
   control of it, from fully human-authored to fully AI-generated.
 year: 2026
 date: 2026-04-13
+image: /assets/images/projects/cag-continuum.png
+image_alt: "CHI 2026 Barcelona logo"
 art: b
 role: Lead author
 with: Ian Ruthven and Pejman Saeghe, University of Strathclyde

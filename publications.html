@@ -10,7 +10,11 @@ intro: Peer-reviewed papers and posters.
   <h2 class="year-label">{{ group.name }}</h2>
   <ol class="pub-list">
     {% for pub in group.items %}
+    {%- assign pub_project = nil -%}
+    {%- for pr in site.projects -%}{%- assign pr_url = '/projects/' | append: pub.project | append: '/' -%}{%- if pr.url == pr_url -%}{%- assign pub_project = pr -%}{%- endif -%}{%- endfor -%}
     <li class="pub"{% if pub.project %} id="pub-{{ pub.project }}"{% endif %}>
+      <div class="pub-thumb">{% if pub.image %}<div class="art art--thumb art--image"><img src="{{ pub.image | relative_url }}" alt=""></div>{% elsif pub_project %}{% include art.html item=pub_project size="thumb" %}{% else %}<div class="art art--thumb art--a" aria-hidden="true"><span class="art-sun"></span><span class="art-dot"></span></div>{% endif %}</div>
+      <div class="pub-body">
       <span class="label label--teal">{{ pub.type }}</span>
       <h3 class="pub-title">
         {% if pub.doi != "" and pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% elsif pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
@@ -21,6 +25,7 @@ intro: Peer-reviewed papers and posters.
         {% if pub.doi != "" and pub.doi %}<a href="https://doi.org/{{ pub.doi }}">DOI: {{ pub.doi }}</a>{% endif %}
         {% if pub.project %}<a href="{{ '/projects/' | append: pub.project | append: '/' | relative_url }}">About the project →</a>{% endif %}
       </p>
+      </div>
     </li>
     {% endfor %}
   </ol>
