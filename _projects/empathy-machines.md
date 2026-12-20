@@ -5,6 +5,8 @@ summary: >-
   a co-produced simulation that teaches healthcare students about deaf patients' experiences.
 year: 2023–2025
 date: 2025-10-01
+image: /assets/images/projects/empathy-machines.jpg
+image_alt: "A healthcare student in a VR headset in a hospital waiting room, where the staff's speech appears only as broken sound waves"
 art: d
 role: Course lead, Virtual Reality MSc, Swansea University
 with: Swansea University School of Health and Social Care, deaf community members, and MSc VR students

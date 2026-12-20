@@ -5,6 +5,8 @@ summary: >-
   saves it as a BibTeX file, ready to import into Zotero.
 year: 2026
 date: 2026-05-15
+image: /assets/images/projects/reference-extractor.jpg
+image_alt: "An open book on a desk, its references peeling off into a paper snowball beside a card index drawer"
 art: e
 role: Developer
 tools: Unity 6, C#, iTextSharp, Claude API
