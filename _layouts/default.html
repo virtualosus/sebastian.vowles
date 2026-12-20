@@ -53,5 +53,9 @@
     }
   });
 </script>
+{% if jekyll.environment == "production" %}
+<!-- Cookie-free visitor counts: https://sebastianvowles.goatcounter.com -->
+<script data-goatcounter="https://sebastianvowles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>
