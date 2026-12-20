@@ -4,7 +4,7 @@ summary: >-
   Augmented and extended reality projects about endangered animals, including the
   winner of the AWE USA 2023 XR Prize Challenge.
 year: 2021–2025
-order: 3
+order: 5
 art: c
 role: Sole developer
 with: Ed Harrison and Under the Skin of Endangered Animals

@@ -5,13 +5,15 @@ kicker: Contact
 intro: Whether it's research, teaching or XR, I'm always happy to talk.
 ---
 {%- assign c = site.contact -%}
-{%- capture any -%}{{ c.uni_email }}{{ c.personal_email }}{{ c.linkedin }}{{ c.github }}{%- endcapture -%}
+{%- capture any -%}{{ c.uni_email }}{{ c.personal_email }}{{ c.linkedin }}{{ c.github }}{{ c.orcid }}{{ c.scholar }}{%- endcapture -%}
 {% if any != "" %}
 <ul class="contact-list">
   {% if c.uni_email != "" and c.uni_email %}<li><span class="label label--teal">University</span><a href="mailto:{{ c.uni_email }}">{{ c.uni_email }}</a></li>{% endif %}
   {% if c.personal_email != "" and c.personal_email %}<li><span class="label label--accent">Personal</span><a href="mailto:{{ c.personal_email }}">{{ c.personal_email }}</a></li>{% endif %}
-  {% if c.linkedin != "" and c.linkedin %}<li><span class="label label--gold">LinkedIn</span><a href="{{ c.linkedin }}">{{ c.linkedin | remove: "https://" | remove: "www." }}</a></li>{% endif %}
+  {% if c.linkedin != "" and c.linkedin %}<li><span class="label label--gold">LinkedIn</span><a href="{{ c.linkedin }}">LinkedIn profile</a></li>{% endif %}
   {% if c.github != "" and c.github %}<li><span class="label label--gold">GitHub</span><a href="{{ c.github }}">{{ c.github | remove: "https://" }}</a></li>{% endif %}
+  {% if c.orcid != "" and c.orcid %}<li><span class="label label--teal">ORCID</span><a href="{{ c.orcid }}">{{ c.orcid | remove: "https://orcid.org/" }}</a></li>{% endif %}
+  {% if c.scholar != "" and c.scholar %}<li><span class="label label--teal">Google Scholar</span><a href="{{ c.scholar }}">Google Scholar profile</a></li>{% endif %}
 </ul>
 {% else %}
 <p class="empty-note">Contact details are coming soon.</p>

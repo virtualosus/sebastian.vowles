@@ -55,7 +55,7 @@ intro: PhD researcher, XR developer and educator.
   <div class="cv-row">
     <p class="cv-dates">{{ pub.year }}</p>
     <div>
-      <h3 class="cv-role">{% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+      <h3 class="cv-role">{% if pub.doi != "" and pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
       <p class="cv-org"><em>{{ pub.venue }}</em></p>
     </div>
   </div>

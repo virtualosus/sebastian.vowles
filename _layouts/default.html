@@ -8,7 +8,15 @@
   <meta property="og:title" content="{{ page.title | default: site.title }}">
   <meta property="og:description" content="{{ page.summary | default: page.description | default: site.description | strip_html | normalize_whitespace | truncate: 160 }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:image" content="{{ page.image | default: site.social_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+  <link rel="icon" type="image/png" href="{{ '/assets/images/favicon-32.png' | relative_url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+  <meta name="theme-color" content="#FFF8E7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,8 +26,8 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
-    <header class="topbar">
-      <a class="topbar-home" href="{{ '/' | relative_url }}">{% if page.layout == 'home' %}{{ site.tagline }}{% else %}{{ site.title }}{% endif %}</a>
+    <header class="topbar{% if page.layout == 'home' %} topbar--home{% endif %}">
+      {% unless page.layout == 'home' %}<a class="topbar-home" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
       <nav class="topbar-nav" aria-label="Main">
         {% for item in site.data.navigation %}
         <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>

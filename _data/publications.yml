@@ -1,6 +1,15 @@
 # Newest first. Your own name is highlighted automatically.
 # Fields: title, authors, venue, details, year, type, doi, url, project (a project page's name)
 
+- title: "A Review of the AI-XR Integration at CHI"
+  authors: "Sebastian Vowles, Cosmin Pascariu, Radu-Daniel Vatavu, Pejman Saeghe"
+  venue: "Proceedings of the CHI Conference on Human Factors in Computing Systems (CHI '27)"
+  details: "Pittsburgh, USA · Accepted, to appear"
+  year: 2027
+  type: Full paper
+  doi: ""           # add the DOI here once it's published
+  project: ai-xr-review
+
 - title: "The Content Authorship-Generation Continuum: A Framework for Classifying AI-Mediated Content"
   authors: "Sebastian Vowles, Ian Ruthven, Pejman Saeghe"
   venue: "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '26)"

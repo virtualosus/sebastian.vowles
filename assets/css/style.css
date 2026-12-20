@@ -71,6 +71,7 @@ main { flex: 1 0 auto; }
   font-weight: 500;
 }
 .topbar-home { text-decoration: none; }
+.topbar--home { justify-content: flex-end; }
 .topbar-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
 .topbar-nav a { text-decoration: none; padding: 4px 0; }
 .topbar-nav a[aria-current="page"] { color: var(--accent-text); text-decoration: underline; }
@@ -183,6 +184,9 @@ main { flex: 1 0 auto; }
 .art--c { background: var(--sun); }
 .art--c .art-sun { background: var(--accent); }
 .art--c .art-dot { background: var(--teal); }
+.art--e { background: var(--ink); }
+.art--e .art-sun { background: var(--accent); }
+.art--e .art-dot { background: var(--sun); }
 .art--d { background: var(--coral); }
 .art--d .art-sun { background: var(--cream); }
 .art--d .art-dot { background: var(--teal); }

@@ -4,7 +4,6 @@
 # ─────────────────────────────────────────────────────────────
 
 title: Sebastian Vowles
-tagline: "Research · Projects · Writing"
 description: >-
   PhD researcher at the University of Strathclyde, exploring how we keep
   people safe as generative AI finds its way into extended reality.
@@ -15,10 +14,15 @@ lang: en-GB
 
 # Contact details. Leave a line as "" to hide it on the site.
 contact:
-  personal_email: ""
-  uni_email: ""
-  linkedin: ""        # full link, e.g. https://www.linkedin.com/in/your-name
-  github: ""          # full link, e.g. https://github.com/your-username
+  personal_email: "sebastian.vowles@googlemail.com"
+  uni_email: "sebastian.vowles@strath.ac.uk"
+  linkedin: "https://www.linkedin.com/in/sebastian-v-621a43139/"
+  github: "https://github.com/virtualosus"
+  orcid: "https://orcid.org/0009-0001-5643-7733"
+  scholar: "https://scholar.google.com/citations?user=R2H8cOgAAAAJ"
+
+# The picture shown when the site is shared on LinkedIn, in messages, etc.
+social_image: /assets/images/social-card.png
 
 # Put your CV PDF in assets/files/ and write its path here to show a download button,
 # e.g. /assets/files/Sebastian-Vowles-CV.pdf
@@ -30,6 +34,7 @@ kramdown:
   input: GFM
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 
 permalink: /blog/:year/:month/:title/
 
