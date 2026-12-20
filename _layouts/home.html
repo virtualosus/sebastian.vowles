@@ -20,8 +20,8 @@ layout: default
 {%- if lead.series -%}{%- assign lead_label = "Series" -%}{%- elsif lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
 {%- assign lead_series = site.data.series[lead.series] -%}
 {%- assign lead_img = lead.image -%}
-{%- comment -%} To show the series cover here instead of the latest part's image, uncomment the next line. {%- endcomment -%}
-{%- comment -%}{%- if lead_series and lead_series.cover != "" and lead_series.cover -%}{%- assign lead_img = lead_series.cover -%}{%- endif -%}{%- endcomment -%}
+{%- comment -%} A series on the home page shows its cover image, if it has one. {%- endcomment -%}
+{%- if lead_series and lead_series.cover != "" and lead_series.cover -%}{%- assign lead_img = lead_series.cover -%}{%- endif -%}
 
 <h1 class="masthead"><span class="masthead-text">{{ site.title }}</span></h1>
 <div class="masthead-rule" aria-hidden="true"></div>
