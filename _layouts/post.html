@@ -6,9 +6,11 @@ layout: default
     <p class="kicker">Blog · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+    {% if page.series %}{% include series-top.html %}{% endif %}
   </header>
   <div class="prose">
     {{ content }}
   </div>
+  {% if page.series %}{% include series-bottom.html %}{% endif %}
   <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
 </article>

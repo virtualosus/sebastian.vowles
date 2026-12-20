@@ -4,13 +4,21 @@ permalink: /blog/
 kicker: Blog
 intro: Notes from the PhD and things I'm thinking about.
 ---
+{%- assign s = site.data.series["looking-back-at-the-future"] -%}
+<a class="series-banner" href="{{ s.url | relative_url }}">
+  <span class="label label--accent">Series · {{ s.parts.size }} parts · new every Monday</span>
+  <span class="series-banner-title">{{ s.title }}</span>
+  <span class="series-banner-text">{{ s.question }}</span>
+</a>
+
 {% if site.posts.size > 0 %}
 <ol class="index-list">
   {% for post in site.posts %}
   <li>
     <a href="{{ post.url | relative_url }}">
-      <span class="index-num" aria-hidden="true"></span>
+      <span class="index-num{% if post.series %} index-num--part{% endif %}" aria-hidden="true">{% if post.series %}{{ post.part }}{% endif %}</span>
       <span class="index-body">
+        {% if post.series %}<span class="label label--teal">{{ site.data.series[post.series].title }} · Part {{ post.part }}</span>{% endif %}
         <span class="index-title">{{ post.title }}</span>
         <span class="index-summary">{{ post.summary | default: post.excerpt | strip_html | truncatewords: 30 }}</span>
       </span>
@@ -20,5 +28,5 @@ intro: Notes from the PhD and things I'm thinking about.
   {% endfor %}
 </ol>
 {% else %}
-<p class="empty-note">The first posts are on their way. Check back soon.</p>
+<p class="empty-note">The first part arrives on Monday 4 January 2027.</p>
 {% endif %}

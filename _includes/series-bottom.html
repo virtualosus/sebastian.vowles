@@ -1,0 +1,17 @@
+{%- assign s = site.data.series[page.series] -%}
+{%- if s -%}
+{%- assign published = site.posts | where: "series", page.series -%}
+{%- assign prev_part = page.part | minus: 1 -%}
+{%- assign next_part = page.part | plus: 1 -%}
+<nav class="series-bottom" aria-label="{{ s.title }}">
+  <div class="series-prevnext">
+    {%- assign prev = published | where: "part", prev_part | first -%}
+    {%- assign next = published | where: "part", next_part | first -%}
+    {% if prev %}<a class="series-prev" href="{{ prev.url | relative_url }}"><span class="label">← Previous</span><span>{{ prev.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="series-next" href="{{ next.url | relative_url }}"><span class="label">Next →</span><span>{{ next.title }}</span></a>
+    {% elsif page.part < s.parts.size %}<span class="series-next is-soon"><span class="label">Next Monday</span><span>{% for p in s.parts %}{% if p.part == next_part %}{{ p.title }}{% endif %}{% endfor %}</span></span>{% endif %}
+  </div>
+  <h2 class="series-all-heading"><a href="{{ s.url | relative_url }}">{{ s.title }}</a>: all parts</h2>
+  {% include series-list.html series=page.series current=page.part %}
+</nav>
+{%- endif -%}

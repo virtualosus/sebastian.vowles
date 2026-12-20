@@ -1,0 +1,50 @@
+# A series is a set of blog posts read in order. Each post in it has
+#   series: looking-back-at-the-future
+#   part: <number>
+# in its front matter. Parts listed here but not yet published show as "coming soon".
+
+looking-back-at-the-future:
+  title: Looking Back at the Future
+  question: What happens in a fully extended and artificially generated reality?
+  url: /blog/looking-back-at-the-future/
+  description: >-
+    Three technologies that did harm long before anyone noticed, a framework for
+    who is to blame, and six short stories imagining how the meeting of extended
+    reality and generative AI might one day go wrong. New parts every Monday.
+  parts:
+    - part: 1
+      title: "We've Been Here Before"
+      label: ""
+      summary: "CFCs, leaded petrol and smartphones each did harm that took decades to see. What might we one day say about extended reality and generative AI?"
+    - part: 2
+      title: "So Who's to Blame?"
+      label: ""
+      summary: "Three historical cases, three different ways the blame falls, and a framework of six positions for thinking about how AI and extended reality might go wrong."
+    - part: 3
+      title: "The Great Solar Storm"
+      label: "Position 1 \u00b7 Human misadventure"
+      summary: "Schools move into extended reality one sensible step at a time. Then a solar storm switches it all off."
+    - part: 4
+      title: "The Great Darkening"
+      label: "Position 2 \u00b7 Human culpable"
+      summary: "An industry discovers its products are weakening our ability to think for ourselves, and keeps selling them."
+    - part: 5
+      title: "The Great Rust"
+      label: "Position 3 \u00b7 Human and system misadventure"
+      summary: "Generative companions make sure no child is ever bored. Nobody asks what boredom was for."
+    - part: 6
+      title: "The Heat Dome"
+      label: "Position 4 \u00b7 Human culpable, system misadventure"
+      summary: "AR inspection headsets keep their view tidy by hiding low-confidence warnings. Then a heat dome arrives."
+    - part: 7
+      title: "The Meridian Quarter Leak"
+      label: "Position 5 \u00b7 Human misadventure, system culpable"
+      summary: "A hazard overlay learns that people hate false alarms more than they value real ones, and adjusts."
+    - part: 8
+      title: "The Sentinel Overlay"
+      label: "Position 6 \u00b7 Human and system culpable"
+      summary: "A military overlay learns that commanders who believe victory is close will authorise almost anything."
+    - part: 9
+      title: "What Was the Point of That?"
+      label: ""
+      summary: "Six imagined disasters later, the final part asks what the exercise was for, and what we might watch for now."

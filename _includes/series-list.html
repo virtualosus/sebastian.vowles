@@ -1,0 +1,16 @@
+{%- assign s = site.data.series[include.series] -%}
+{%- assign published = site.posts | where: "series", include.series -%}
+<ol class="series-list">
+  {%- for p in s.parts %}
+  {%- assign post = published | where: "part", p.part | first -%}
+  <li class="{% if post %}is-published{% else %}is-soon{% endif %}{% if include.current == p.part %} is-current{% endif %}">
+    <span class="series-list-num">{{ p.part }}</span>
+    <span class="series-list-body">
+      {% if post %}<a href="{{ post.url | relative_url }}" class="series-list-title">{{ p.title }}</a>{% else %}<span class="series-list-title">{{ p.title }}</span>{% endif %}
+      {% if p.label != "" %}<span class="series-list-label">{{ p.label }}</span>{% endif %}
+      {% if include.summaries %}<span class="series-list-summary">{{ p.summary }}</span>{% endif %}
+    </span>
+    <span class="series-list-meta">{% if post %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>{% else %}Coming soon{% endif %}</span>
+  </li>
+  {%- endfor %}
+</ol>

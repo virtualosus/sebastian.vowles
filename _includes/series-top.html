@@ -1,0 +1,17 @@
+{%- assign s = site.data.series[page.series] -%}
+{%- if s -%}
+<div class="series-top">
+  <p class="series-kicker">Part {{ page.part }} of {{ s.parts.size }} · <a href="{{ s.url | relative_url }}">{{ s.title }}</a></p>
+  {%- if page.position_label %}
+  <div class="series-position">
+    {%- assign current_pos = page.part | minus: 2 -%}
+    <ol class="position-strip" aria-label="The six positions">
+      {%- for n in (1..6) %}
+      <li{% if n == current_pos %} class="is-current" aria-current="true"{% endif %}>{{ n }}</li>
+      {%- endfor %}
+    </ol>
+    <span class="series-position-label">{{ page.position_label }}</span>
+  </div>
+  {%- endif %}
+</div>
+{%- endif -%}
