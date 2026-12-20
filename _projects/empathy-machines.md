@@ -4,7 +4,7 @@ summary: >-
   Swansea VR MSc students prototyped ways of building empathy in VR, helping shape
   a co-produced simulation that teaches healthcare students about deaf patients' experiences.
 year: 2023–2025
-order: 6
+date: 2025-10-01
 art: d
 role: Course lead, Virtual Reality MSc, Swansea University
 with: Swansea University School of Health and Social Care, deaf community members, and MSc VR students

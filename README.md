@@ -34,7 +34,7 @@ Your post goes here. A blank line starts a new paragraph.
 
 ## Add a project
 
-Copy one of the files in `_projects/` and change its details. `order: 1` puts it at the top of the list, and `featured: true` makes it the home page lead story when there are no blog posts. To show a photo instead of the coloured shapes, upload it to `assets/images/` and add `image: /assets/images/your-photo.jpg` and `image_alt: a short description of the photo`.
+Copy one of the files in `_projects/` and change its details. Projects are listed newest first by their `date:` line (YYYY-MM-DD), and `featured: true` makes it the home page lead story when there are no blog posts. To show a photo instead of the coloured shapes, upload it to `assets/images/` and add `image: /assets/images/your-photo.jpg` and `image_alt: a short description of the photo`.
 
 ## Add a publication
 

@@ -4,7 +4,7 @@ summary: >-
   A talking AI journalist in VR, taken to the Glasgow Science Festival to find out
   how much people believe what an AI tells them when it's face to face.
 year: 2026
-order: 1
+date: 2026-06-11
 featured: true
 art: a
 role: Lead researcher and developer

@@ -37,6 +37,7 @@ plugins:
   - jekyll-sitemap
 
 permalink: /blog/:year/:month/:title/
+future: true
 
 collections:
   projects:

@@ -5,7 +5,7 @@ summary: >-
   how these systems handle user agency, trust and AI disclosure, and how they're
   evaluated. Accepted to CHI 2027.
 year: 2027
-order: 2
+date: 2026-12-18
 art: b
 role: Lead author
 with: Cosmin Pascariu and Professor Radu-Daniel Vatavu (Ștefan cel Mare University of Suceava), and Dr Pejman Saeghe (University of Strathclyde)

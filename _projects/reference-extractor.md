@@ -4,7 +4,7 @@ summary: >-
   A free Windows tool that pulls the reference list out of an academic PDF and
   saves it as a BibTeX file, ready to import into Zotero.
 year: 2026
-order: 4
+date: 2026-05-15
 art: e
 role: Developer
 tools: Unity 6, C#, iTextSharp, Claude API

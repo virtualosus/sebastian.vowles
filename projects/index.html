@@ -4,7 +4,7 @@ permalink: /projects/
 kicker: Projects
 intro: Research studies, frameworks and XR builds, newest first.
 ---
-{%- assign projects = site.projects | sort: "order" -%}
+{%- assign projects = site.projects | sort: "date" | reverse -%}
 <ol class="index-list">
   {% for p in projects %}
   <li>

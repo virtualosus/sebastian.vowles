@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- assign projects = site.projects | sort: "order" -%}
+{%- assign projects = site.projects | sort: "date" | reverse -%}
 {%- assign featured_projects = site.projects | where: "featured", true -%}
 
 {%- comment -%} The big story: the newest blog post if there is one, otherwise the featured project. {%- endcomment -%}

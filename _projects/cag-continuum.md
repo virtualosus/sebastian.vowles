@@ -4,7 +4,7 @@ summary: >-
   A framework for classifying AI-mediated content by who, or what, is really in
   control of it, from fully human-authored to fully AI-generated.
 year: 2026
-order: 3
+date: 2026-04-13
 art: b
 role: Lead author
 with: Ian Ruthven and Pejman Saeghe, University of Strathclyde
