@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   sebastianvowles.co.uk — magazine layout
+   sebastianvowles.co.uk: magazine layout
    Colours and fonts live in :root, so they're easy to change.
    ───────────────────────────────────────────────────────────── */
 
@@ -17,7 +17,7 @@
   --gold: #8A5A00;
   --number: #C8532E;
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 1200px;
 }
@@ -104,11 +104,26 @@ main { flex: 1 0 auto; }
   height: 4px;
 }
 
+.strapline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 24px;
+  padding: 14px 0 15px;
+  border-bottom: 1px solid var(--ink);
+}
+.strapline p { margin: 0; }
+.strapline-topics { font-size: 0.875rem; font-weight: 500; }
+.strapline-dot { color: var(--accent); }
+.strapline-note { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
+
 .home-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 40px;
   padding-top: 36px;
+  align-items: start;
 }
 
 .lead {
@@ -128,6 +143,9 @@ main { flex: 1 0 auto; }
 .lead-summary { margin: 0; color: var(--muted); }
 .more { font-weight: 600; }
 .lead:hover .lead-title { color: var(--accent-text); }
+/* A lead story with its own picture shows it full width above the headline, uncropped */
+.lead--image { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.lead--image .art { min-height: 0; aspect-ratio: 16 / 9; }
 
 .also {
   border-left: 1px solid var(--ink);
@@ -161,7 +179,7 @@ main { flex: 1 0 auto; }
 .also-body { display: flex; flex-direction: column; gap: 4px; }
 .also-title { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.25; }
 .also-list a:hover .also-title { color: var(--accent-text); }
-.also-intro { margin: auto 0 0; padding-top: 28px; color: var(--muted); font-size: 0.95rem; }
+.also-intro { margin: 0; padding-top: 28px; color: var(--muted); font-size: 0.95rem; }
 
 /* ── Decorative art panel ────────────────────────────────── */
 .art {
@@ -369,3 +387,29 @@ blockquote {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ── Tables and quotes inside posts and pages ────────────── */
+.prose table, .page-body table, .item-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95rem;
+}
+.prose th, .prose td, .page-body th, .page-body td, .item-body th, .item-body td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th, .page-body thead th, .item-body thead th {
+  background: #FBEFD5;
+  font-weight: 600;
+}
+.prose blockquote strong { font-style: normal; }
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; }
+}
+.prose h3, .page-body h3:not([class]), .item-body h3:not([class]) {
+  font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 1.8em 0 0.4em;
+}
+.prose img { width: 100%; height: auto; border-radius: 4px; margin: 8px 0 20px; }

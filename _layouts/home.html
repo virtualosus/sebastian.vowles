@@ -11,9 +11,15 @@ layout: default
 
 <h1 class="masthead">{{ site.title }}</h1>
 <div class="masthead-rule" aria-hidden="true"></div>
+{% if site.strapline_topics or site.strapline_note %}
+<div class="strapline">
+  {% if site.strapline_topics %}<p class="strapline-topics">{% for t in site.strapline_topics %}<span>{{ t }}</span>{% unless forloop.last %}<span class="strapline-dot" aria-hidden="true"> · </span>{% endunless %}{% endfor %}</p>{% endif %}
+  {% if site.strapline_note %}<p class="strapline-note">{{ site.strapline_note }}</p>{% endif %}
+</div>
+{% endif %}
 
 <div class="home-grid">
-  <a class="lead" href="{{ lead.url | relative_url }}">
+  <a class="lead{% if lead.image %} lead--image{% endif %}" href="{{ lead.url | relative_url }}">
     {% include art.html item=lead size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>
@@ -26,8 +32,8 @@ layout: default
   <aside class="also" aria-labelledby="also-heading">
     <h2 id="also-heading" class="also-heading">Also here</h2>
     <ol class="also-list">
-      {%- for item in items offset: 1 limit: 3 -%}
-      <li>
+      {%- for item in items offset: 1 limit: 10 -%}
+      <li{% if forloop.index > 3 %} class="also-extra" hidden{% endif %}>
         <a href="{{ item.url | relative_url }}">
           <span class="also-num" aria-hidden="true"></span>
           <span class="also-body">
@@ -38,6 +44,30 @@ layout: default
       </li>
       {%- endfor -%}
     </ol>
-    <p class="also-intro">{{ site.description }} <a href="{{ '/about/' | relative_url }}">More about me</a>.</p>
   </aside>
 </div>
+
+<script>
+  /* Show extra "Also here" items until the list is as tall as the lead story beside it. */
+  (function () {
+    var grid = document.querySelector('.home-grid');
+    var lead = document.querySelector('.lead');
+    var also = document.querySelector('.also');
+    if (!grid || !lead || !also) return;
+    var extras = Array.prototype.slice.call(also.querySelectorAll('.also-extra'));
+    function fit() {
+      extras.forEach(function (li) { li.hidden = true; });
+      var sideBySide = getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1;
+      if (!sideBySide) return;
+      var limit = lead.getBoundingClientRect().height;
+      for (var i = 0; i < extras.length; i++) {
+        extras[i].hidden = false;
+        if (also.getBoundingClientRect().height > limit + 1) { extras[i].hidden = true; break; }
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>

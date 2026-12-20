@@ -8,6 +8,14 @@ description: >-
   PhD researcher at the University of Strathclyde, exploring how we keep
   people safe as generative AI finds its way into extended reality.
 
+# The line under your name on the home page
+strapline_topics:
+  - Extended reality
+  - Generative AI
+  - Trust
+  - Safety
+strapline_note: "Research, projects and writing"
+
 url: "https://sebastianvowles.co.uk"
 baseurl: ""
 lang: en-GB
