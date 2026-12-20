@@ -14,6 +14,10 @@ Personal site, built with Jekyll and hosted free on GitHub Pages. Any change you
 | A project | `_projects/<name>.md` |
 | Colours and fonts | top of `assets/css/style.css` |
 
+## The home page
+
+The home page updates itself. The most recent project or blog post, by date, becomes the big lead story, and the next three appear under "Also here". So when you add something new, give it today's date and it goes straight to the top.
+
 ## Add a blog post
 
 1. Click **Add file → Create new file**.
@@ -30,11 +34,11 @@ Your post goes here. A blank line starts a new paragraph.
 **Bold**, *italic*, [a link](https://example.com), and ## for a subheading.
 ```
 
-4. Click **Commit changes**. The newest post automatically becomes the lead story on the home page.
+4. Click **Commit changes**.
 
 ## Add a project
 
-Copy one of the files in `_projects/` and change its details. Projects are listed newest first by their `date:` line (YYYY-MM-DD), and `featured: true` makes it the home page lead story when there are no blog posts. To show a photo instead of the coloured shapes, upload it to `assets/images/` and add `image: /assets/images/your-photo.jpg` and `image_alt: a short description of the photo`.
+Copy one of the files in `_projects/` and change its details, including the `date:` line (YYYY-MM-DD). Projects are listed newest first by that date. To show a photo instead of the coloured shapes, upload it to `assets/images/` and add `image: /assets/images/your-photo.jpg` and `image_alt: a short description of the photo`.
 
 ## Add a publication
 

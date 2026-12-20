@@ -1,17 +1,13 @@
 ---
 layout: default
 ---
-{%- assign projects = site.projects | sort: "date" | reverse -%}
-{%- assign featured_projects = site.projects | where: "featured", true -%}
-
-{%- comment -%} The big story: the newest blog post if there is one, otherwise the featured project. {%- endcomment -%}
-{%- if site.posts.size > 0 -%}
-  {%- assign lead = site.posts.first -%}
-  {%- assign lead_label = "Blog" -%}
-{%- else -%}
-  {%- assign lead = featured_projects.first | default: projects.first -%}
-  {%- assign lead_label = "Project" -%}
-{%- endif -%}
+{%- comment -%}
+  Everything that can appear on the home page: projects and blog posts together,
+  newest first by date. The newest becomes the lead story; the next three go in "Also here".
+{%- endcomment -%}
+{%- assign items = site.projects | concat: site.posts | sort: "date" | reverse -%}
+{%- assign lead = items.first -%}
+{%- if lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
 
 <h1 class="masthead">{{ site.title }}</h1>
 <div class="masthead-rule" aria-hidden="true"></div>
@@ -30,34 +26,16 @@ layout: default
   <aside class="also" aria-labelledby="also-heading">
     <h2 id="also-heading" class="also-heading">Also here</h2>
     <ol class="also-list">
-      {%- assign pub = site.data.publications.first -%}
-      {%- if pub -%}
+      {%- for item in items offset: 1 limit: 3 -%}
       <li>
-        <a href="{{ '/publications/' | relative_url }}">
+        <a href="{{ item.url | relative_url }}">
           <span class="also-num" aria-hidden="true"></span>
           <span class="also-body">
-            <span class="label label--teal">Publication</span>
-            <span class="also-title">{{ pub.title }}</span>
+            {% if item.collection == "posts" %}<span class="label label--accent">Blog</span>{% else %}<span class="label label--gold">Project</span>{% endif %}
+            <span class="also-title">{{ item.title }}</span>
           </span>
         </a>
       </li>
-      {%- endif -%}
-
-      {%- assign shown = 0 -%}
-      {%- assign pub_project_url = "/projects/" | append: pub.project | append: "/" -%}
-      {%- for p in projects -%}
-        {%- if p.url != lead.url and p.url != pub_project_url and shown < 2 -%}
-          {%- assign shown = shown | plus: 1 -%}
-      <li>
-        <a href="{{ p.url | relative_url }}">
-          <span class="also-num" aria-hidden="true"></span>
-          <span class="also-body">
-            <span class="label label--gold">Project</span>
-            <span class="also-title">{{ p.title }}</span>
-          </span>
-        </a>
-      </li>
-        {%- endif -%}
       {%- endfor -%}
     </ol>
     <p class="also-intro">{{ site.description }} <a href="{{ '/about/' | relative_url }}">More about me</a>.</p>
