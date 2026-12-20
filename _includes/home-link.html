@@ -1,0 +1,22 @@
+{%- comment -%}
+  Works out where a home-page item links to and how it is labelled.
+  Series → the series page. A project with a publication → that entry on the Publications page.
+  Sets: link_url, link_label, link_title.
+{%- endcomment -%}
+{%- assign hl_item = include.item -%}
+{%- assign hl_series = site.data.series[hl_item.series] -%}
+{%- assign link_url = hl_item.url -%}
+{%- assign link_title = hl_item.title -%}
+{%- if hl_series -%}
+  {%- assign link_url = hl_series.url -%}{%- assign link_label = "Series" -%}{%- assign link_title = hl_series.title -%}
+{%- elsif hl_item.collection == "posts" -%}
+  {%- assign link_label = "Blog" -%}
+{%- else -%}
+  {%- assign link_label = "Project" -%}
+  {%- for pub in site.data.publications -%}
+    {%- assign pub_project_url = '/projects/' | append: pub.project | append: '/' -%}
+    {%- if pub.project and pub_project_url == hl_item.url -%}
+      {%- assign link_url = '/publications/#pub-' | append: pub.project -%}{%- assign link_label = "Publication" -%}{%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

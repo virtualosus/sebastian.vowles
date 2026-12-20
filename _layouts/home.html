@@ -17,7 +17,8 @@ layout: default
 {%- endfor -%}
 {%- assign items = site.projects | concat: standalone | concat: series_items | sort: "date" | reverse -%}
 {%- assign lead = items.first -%}
-{%- if lead.series -%}{%- assign lead_label = "Series" -%}{%- elsif lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
+{%- include home-link.html item=lead -%}
+{%- assign lead_label = link_label -%}{%- assign lead_url = link_url -%}
 {%- assign lead_series = site.data.series[lead.series] -%}
 {%- assign lead_img = lead.image -%}
 {%- comment -%} A series on the home page shows its cover image, if it has one. {%- endcomment -%}
@@ -33,7 +34,7 @@ layout: default
 {% endif %}
 
 <div class="home-grid">
-  <a class="lead{% if lead_img %} lead--image{% endif %}" href="{% if lead_series %}{{ lead_series.url | relative_url }}{% else %}{{ lead.url | relative_url }}{% endif %}">
+  <a class="lead{% if lead_img %} lead--image{% endif %}" href="{{ lead_url | relative_url }}">
     {% include art.html item=lead image=lead_img size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>
@@ -55,12 +56,12 @@ layout: default
     <ol class="also-list">
       {%- for item in items offset: 1 limit: 10 -%}
       <li{% if forloop.index > 3 %} class="also-extra" hidden{% endif %}>
-        {%- assign item_series = site.data.series[item.series] -%}
-        <a href="{% if item_series %}{{ item_series.url | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">
+        {%- include home-link.html item=item -%}
+        <a href="{{ link_url | relative_url }}">
           <span class="also-num" aria-hidden="true"></span>
           <span class="also-body">
-            {% if item_series %}<span class="label label--accent">Series</span>{% elsif item.collection == "posts" %}<span class="label label--accent">Blog</span>{% else %}<span class="label label--gold">Project</span>{% endif %}
-            <span class="also-title">{% if item_series %}{{ item_series.title }}{% else %}{{ item.title }}{% endif %}</span>
+            <span class="label {% if link_label == "Project" %}label--gold{% elsif link_label == "Publication" %}label--teal{% else %}label--accent{% endif %}">{{ link_label }}</span>
+            <span class="also-title">{{ link_title }}</span>
           </span>
         </a>
       </li>

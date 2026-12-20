@@ -10,7 +10,7 @@ intro: Peer-reviewed papers and posters.
   <h2 class="year-label">{{ group.name }}</h2>
   <ol class="pub-list">
     {% for pub in group.items %}
-    <li class="pub">
+    <li class="pub"{% if pub.project %} id="pub-{{ pub.project }}"{% endif %}>
       <span class="label label--teal">{{ pub.type }}</span>
       <h3 class="pub-title">
         {% if pub.doi != "" and pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% elsif pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}

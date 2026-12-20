@@ -488,3 +488,5 @@ blockquote {
   .series-banner--cover { flex-direction: column; }
   .series-banner--cover .series-banner-img { width: 100%; aspect-ratio: 16 / 9; }
 }
+.pub { scroll-margin-top: 24px; }
+.pub:target { background: #FBEFD5; box-shadow: -16px 0 0 #FBEFD5, 16px 0 0 #FBEFD5; border-left: 0; }
