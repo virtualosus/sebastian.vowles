@@ -5,9 +5,20 @@ layout: default
   Everything that can appear on the home page: projects and blog posts together,
   newest first by date. The newest becomes the lead story; the next three go in "Also here".
 {%- endcomment -%}
-{%- assign items = site.projects | concat: site.posts | sort: "date" | reverse -%}
+{%- comment -%}
+  A series counts as one item, dated by its newest published part, and links to the series page.
+{%- endcomment -%}
+{%- assign standalone = site.posts | where_exp: "p", "p.series == nil" -%}
+{%- assign series_items = "" | split: "" -%}
+{%- for sid in site.data.series -%}
+  {%- assign sname = sid[0] -%}
+  {%- assign newest_part = site.posts | where: "series", sname | first -%}
+  {%- if newest_part -%}{%- assign series_items = series_items | push: newest_part -%}{%- endif -%}
+{%- endfor -%}
+{%- assign items = site.projects | concat: standalone | concat: series_items | sort: "date" | reverse -%}
 {%- assign lead = items.first -%}
-{%- if lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
+{%- if lead.series -%}{%- assign lead_label = "Series" -%}{%- elsif lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
+{%- assign lead_series = site.data.series[lead.series] -%}
 
 <h1 class="masthead"><span class="masthead-text">{{ site.title }}</span></h1>
 <div class="masthead-rule" aria-hidden="true"></div>
@@ -19,13 +30,20 @@ layout: default
 {% endif %}
 
 <div class="home-grid">
-  <a class="lead{% if lead.image %} lead--image{% endif %}" href="{{ lead.url | relative_url }}">
+  <a class="lead{% if lead.image %} lead--image{% endif %}" href="{% if lead_series %}{{ lead_series.url | relative_url }}{% else %}{{ lead.url | relative_url }}{% endif %}">
     {% include art.html item=lead size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>
+      {% if lead_series %}
+      <h2 class="lead-title">{{ lead_series.title }}</h2>
+      <p class="lead-new">New: Part {{ lead.part }} of {{ lead_series.parts.size }} · {{ lead.title }}</p>
+      <p class="lead-summary">{{ lead_series.description }}</p>
+      <span class="more">Read the series →</span>
+      {% else %}
       <h2 class="lead-title">{{ lead.title }}</h2>
       <p class="lead-summary">{{ lead.summary | default: lead.excerpt | strip_html | truncatewords: 45 }}</p>
       <span class="more">Read more →</span>
+      {% endif %}
     </div>
   </a>
 
@@ -34,11 +52,12 @@ layout: default
     <ol class="also-list">
       {%- for item in items offset: 1 limit: 10 -%}
       <li{% if forloop.index > 3 %} class="also-extra" hidden{% endif %}>
-        <a href="{{ item.url | relative_url }}">
+        {%- assign item_series = site.data.series[item.series] -%}
+        <a href="{% if item_series %}{{ item_series.url | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">
           <span class="also-num" aria-hidden="true"></span>
           <span class="also-body">
-            {% if item.collection == "posts" %}<span class="label label--accent">Blog</span>{% else %}<span class="label label--gold">Project</span>{% endif %}
-            <span class="also-title">{{ item.title }}</span>
+            {% if item_series %}<span class="label label--accent">Series</span>{% elsif item.collection == "posts" %}<span class="label label--accent">Blog</span>{% else %}<span class="label label--gold">Project</span>{% endif %}
+            <span class="also-title">{% if item_series %}{{ item_series.title }}{% else %}{{ item.title }}{% endif %}</span>
           </span>
         </a>
       </li>
