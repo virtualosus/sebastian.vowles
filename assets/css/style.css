@@ -98,6 +98,8 @@ main { flex: 1 0 auto; }
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
+.masthead--fitted { white-space: nowrap; }
+.masthead-text { display: inline-block; }
 .masthead-rule {
   border-top: 4px solid var(--ink);
   border-bottom: 1px solid var(--ink);

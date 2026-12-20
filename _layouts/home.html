@@ -9,7 +9,7 @@ layout: default
 {%- assign lead = items.first -%}
 {%- if lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
 
-<h1 class="masthead">{{ site.title }}</h1>
+<h1 class="masthead"><span class="masthead-text">{{ site.title }}</span></h1>
 <div class="masthead-rule" aria-hidden="true"></div>
 {% if site.strapline_topics or site.strapline_note %}
 <div class="strapline">
@@ -48,14 +48,29 @@ layout: default
 </div>
 
 <script>
-  /* Show extra "Also here" items until the list is as tall as the lead story beside it. */
+  /* Size the name so it spans the full width exactly (wider screens only),
+     then show extra "Also here" items until the list is as tall as the lead story. */
   (function () {
+    var mast = document.querySelector('.masthead');
+    var mastText = document.querySelector('.masthead-text');
+    function fitName() {
+      if (!mast || !mastText) return;
+      mast.classList.remove('masthead--fitted');
+      mast.style.fontSize = '';
+      if (window.innerWidth <= 640) return;
+      mast.classList.add('masthead--fitted');
+      mast.style.fontSize = '100px';
+      var textWidth = mastText.getBoundingClientRect().width;
+      var available = mast.clientWidth;
+      if (textWidth > 0) mast.style.fontSize = Math.floor(100 * available / textWidth * 0.995) + 'px';
+    }
     var grid = document.querySelector('.home-grid');
     var lead = document.querySelector('.lead');
     var also = document.querySelector('.also');
     if (!grid || !lead || !also) return;
     var extras = Array.prototype.slice.call(also.querySelectorAll('.also-extra'));
     function fit() {
+      fitName();
       extras.forEach(function (li) { li.hidden = true; });
       var sideBySide = getComputedStyle(grid).gridTemplateColumns.split(' ').length > 1;
       if (!sideBySide) return;
