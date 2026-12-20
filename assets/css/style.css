@@ -417,10 +417,6 @@ blockquote {
 .prose img { width: 100%; height: auto; border-radius: 4px; margin: 8px 0 20px; }
 
 /* ── Blog posts use the full page width ──────────────────── */
-.post .item-head { max-width: none; }
-.post .prose { max-width: none; }
-.post .prose p, .post .prose li { font-size: 1.15rem; line-height: 1.7; }
-.post .page-intro { max-width: 900px; }
 
 /* ── Series ──────────────────────────────────────────────── */
 .series-note {
@@ -477,3 +473,4 @@ blockquote {
   .series-list-meta { grid-column: 2; }
 }
 .index-num--part::before { content: none; }
+.series-bottom { max-width: 720px; }
