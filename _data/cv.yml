@@ -1,0 +1,66 @@
+experience:
+  - role: PhD Researcher
+    org: Computer and Information Sciences, University of Strathclyde
+    place: Glasgow
+    dates: Oct 2025 – present
+    text: >-
+      Researching how people can be safeguarded at the intersection of extended reality
+      and generative AI, supervised by Dr Pejman Saeghe. Developed the Content
+      Authorship-Generation (CAG) continuum, published at CHI 2026, and ran the public
+      VR study "Trust Me, I'm an AI" at the Glasgow Science Festival.
+
+  - role: Teaching Fellow, Virtual Reality MSc
+    org: Swansea University
+    place: Swansea
+    dates: 2022 – Sep 2025
+    text: >-
+      Module Coordinator for three years, teaching Unity-based XR development from
+      fundamentals to advanced practice: interaction design, performance optimisation
+      and headset deployment. Supervised student projects with one-to-one mentoring,
+      developed curriculum, and led the student prototyping that fed into a VR empathy
+      training study with the School of Health and Social Care.
+
+  - role: Guest Lecturer
+    org: Sheffield Hallam University
+    place: Sheffield
+    dates: Jan – Sep 2022
+    text: >-
+      Lectures and practical sessions on Unity development and immersive media for the
+      Interactive Arts master's course, with technical mentoring for student projects.
+
+  - role: Developer
+    org: Rescape Innovation
+    place: Cardiff
+    dates: Oct 2021 – Jan 2022
+    text: >-
+      Worked on the final development stages of a medical VR application for NHS Wales.
+
+  - role: Sole Developer
+    org: Under the Skin of Endangered Animals
+    place: Swansea
+    dates: 2021 – 2025
+    text: >-
+      Built and maintained an augmented reality app (Unity and Vuforia) launched for
+      COP26, and co-created the award-winning XR project Between Two Worlds.
+
+  - role: Earlier career
+    org: Project management, events and hospitality, including resort management
+    place: ""
+    dates: 2014 – 2021
+    text: ""
+
+education:
+  - degree: MSc Virtual Reality
+    org: Swansea University
+    result: Distinction
+  - degree: BA Digital Media
+    org: ""
+    result: First Class Honours
+
+awards:
+  - title: Winner, AWE USA 2023 XR Prize Challenge
+    text: With Ed Harrison and Under the Skin of Endangered Animals, for Between Two Worlds.
+
+activities:
+  - CHI 2026 Student Volunteer
+  - Member of the SPRITE+ and REPHRAIN research networks

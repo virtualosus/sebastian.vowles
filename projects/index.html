@@ -1,0 +1,21 @@
+---
+title: Projects
+permalink: /projects/
+kicker: Projects
+intro: Research studies, frameworks and XR builds, newest first.
+---
+{%- assign projects = site.projects | sort: "order" -%}
+<ol class="index-list">
+  {% for p in projects %}
+  <li>
+    <a href="{{ p.url | relative_url }}">
+      <span class="index-num" aria-hidden="true"></span>
+      <span class="index-body">
+        <span class="index-title">{{ p.title }}</span>
+        <span class="index-summary">{{ p.summary }}</span>
+      </span>
+      <span class="index-meta">{{ p.year }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

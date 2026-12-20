@@ -1,0 +1,7 @@
+{%- assign c = site.contact -%}
+<span class="contact-links">
+  {%- if c.uni_email != "" and c.uni_email %}<a href="mailto:{{ c.uni_email }}">University email</a>{% endif -%}
+  {%- if c.personal_email != "" and c.personal_email %}<a href="mailto:{{ c.personal_email }}">Email</a>{% endif -%}
+  {%- if c.linkedin != "" and c.linkedin %}<a href="{{ c.linkedin }}">LinkedIn</a>{% endif -%}
+  {%- if c.github != "" and c.github %}<a href="{{ c.github }}">GitHub</a>{% endif -%}
+</span>

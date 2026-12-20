@@ -1,0 +1,58 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings — edit these, then commit. The site rebuilds
+#  itself on GitHub within a minute or two.
+# ─────────────────────────────────────────────────────────────
+
+title: Sebastian Vowles
+tagline: "Research · Projects · Writing"
+description: >-
+  PhD researcher at the University of Strathclyde, exploring how we keep
+  people safe as generative AI finds its way into extended reality.
+
+url: "https://sebastianvowles.co.uk"
+baseurl: ""
+lang: en-GB
+
+# Contact details. Leave a line as "" to hide it on the site.
+contact:
+  personal_email: ""
+  uni_email: ""
+  linkedin: ""        # full link, e.g. https://www.linkedin.com/in/your-name
+  github: ""          # full link, e.g. https://github.com/your-username
+
+# Put your CV PDF in assets/files/ and write its path here to show a download button,
+# e.g. /assets/files/Sebastian-Vowles-CV.pdf
+cv_pdf: ""
+
+# ── Build settings (no need to change) ──────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-feed
+
+permalink: /blog/:year/:month/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+exclude:
+  - README.md

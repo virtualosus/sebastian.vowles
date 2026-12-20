@@ -1,0 +1,28 @@
+---
+title: Publications
+permalink: /publications/
+kicker: Publications
+intro: Peer-reviewed papers and posters.
+---
+{%- assign by_year = site.data.publications | group_by: "year" -%}
+{% for group in by_year %}
+<section class="year-group">
+  <h2 class="year-label">{{ group.name }}</h2>
+  <ol class="pub-list">
+    {% for pub in group.items %}
+    <li class="pub">
+      <span class="label label--teal">{{ pub.type }}</span>
+      <h3 class="pub-title">
+        {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% elsif pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+      </h3>
+      <p class="pub-authors">{{ pub.authors | replace: "Sebastian Vowles", "<strong>Sebastian Vowles</strong>" | replace: "S. Vowles", "<strong>S. Vowles</strong>" }}</p>
+      <p class="pub-venue"><em>{{ pub.venue }}</em>{% if pub.details %} · {{ pub.details }}{% endif %}</p>
+      <p class="pub-links">
+        {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">DOI: {{ pub.doi }}</a>{% endif %}
+        {% if pub.project %}<a href="{{ '/projects/' | append: pub.project | append: '/' | relative_url }}">About the project →</a>{% endif %}
+      </p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}

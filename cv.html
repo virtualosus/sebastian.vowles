@@ -1,0 +1,70 @@
+---
+title: CV
+permalink: /cv/
+kicker: Curriculum vitae
+intro: PhD researcher, XR developer and educator.
+---
+{%- assign cv = site.data.cv -%}
+{% if site.cv_pdf != "" and site.cv_pdf %}
+<p><a class="button" href="{{ site.cv_pdf | relative_url }}">Download full CV (PDF)</a></p>
+{% endif %}
+
+<section class="cv-section">
+  <h2 class="section-label">Experience</h2>
+  {% for job in cv.experience %}
+  <div class="cv-row">
+    <p class="cv-dates">{{ job.dates }}</p>
+    <div>
+      <h3 class="cv-role">{{ job.role }}</h3>
+      <p class="cv-org">{{ job.org }}{% if job.place != "" and job.place %}, {{ job.place }}{% endif %}</p>
+      {% if job.text != "" and job.text %}<p>{{ job.text }}</p>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2 class="section-label">Education</h2>
+  {% for ed in cv.education %}
+  <div class="cv-row">
+    <p class="cv-dates">{{ ed.result }}</p>
+    <div>
+      <h3 class="cv-role">{{ ed.degree }}</h3>
+      {% if ed.org != "" and ed.org %}<p class="cv-org">{{ ed.org }}</p>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2 class="section-label">Awards</h2>
+  {% for a in cv.awards %}
+  <div class="cv-row">
+    <p class="cv-dates"></p>
+    <div>
+      <h3 class="cv-role">{{ a.title }}</h3>
+      <p>{{ a.text }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2 class="section-label">Publications</h2>
+  {% for pub in site.data.publications %}
+  <div class="cv-row">
+    <p class="cv-dates">{{ pub.year }}</p>
+    <div>
+      <h3 class="cv-role">{% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+      <p class="cv-org"><em>{{ pub.venue }}</em></p>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cv-section">
+  <h2 class="section-label">Activities</h2>
+  <ul class="plain-list">
+    {% for item in cv.activities %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</section>

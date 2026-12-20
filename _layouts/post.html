@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="item post">
+  <header class="item-head">
+    <p class="kicker">Blog · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+</article>

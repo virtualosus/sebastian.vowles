@@ -1,0 +1,20 @@
+# Newest first. Your own name is highlighted automatically.
+# Fields: title, authors, venue, details, year, type, doi, url, project (a project page's name)
+
+- title: "The Content Authorship-Generation Continuum: A Framework for Classifying AI-Mediated Content"
+  authors: "Sebastian Vowles, Ian Ruthven, Pejman Saeghe"
+  venue: "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '26)"
+  details: "Barcelona, Spain"
+  year: 2026
+  type: Poster
+  doi: "10.1145/3772363.3798565"
+  project: cag-continuum
+
+- title: "Enhancing empathy and understanding: Developing a virtual reality simulation to educate healthcare students on deaf patient experiences"
+  authors: "J. Terry, J. Davies, R. Wilks, T. Thomas, S. Vowles, J. Hunt, D. Rowberry, M. Nosek, I. Humphreys"
+  venue: "Clinical Simulation in Nursing"
+  details: "Volume 108, 101825 · Open access"
+  year: 2025
+  type: Journal article
+  doi: "10.1016/j.ecns.2025.101825"
+  project: empathy-machines

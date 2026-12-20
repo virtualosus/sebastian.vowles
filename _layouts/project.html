@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<article class="item">
+  <header class="item-head">
+    <p class="kicker">Project{% if page.year %} · {{ page.year }}{% endif %}</p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
+  </header>
+
+  <div class="item-grid">
+    <div class="item-body">
+      {% include art.html item=page size="wide" %}
+      {{ content }}
+    </div>
+    <aside class="item-meta">
+      {% if page.role %}<div><h2>Role</h2><p>{{ page.role }}</p></div>{% endif %}
+      {% if page.with %}<div><h2>With</h2><p>{{ page.with }}</p></div>{% endif %}
+      {% if page.tools %}<div><h2>Built with</h2><p>{{ page.tools }}</p></div>{% endif %}
+      {% if page.links %}
+      <div>
+        <h2>Links</h2>
+        <ul>
+          {% for l in page.links %}<li><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+  <p class="back"><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+</article>
