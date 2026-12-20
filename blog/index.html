@@ -13,10 +13,13 @@ intro: Notes from the PhD and things I'm thinking about.
 {%- assign s = entry[1] -%}
 {%- assign published = site.posts | where: "series", sid -%}
 <section class="series-block">
-  <a class="series-banner" href="{{ s.url | relative_url }}">
-    <span class="label label--accent">Series · {{ published.size }} of {{ s.parts.size }} parts published · new every Monday</span>
+  <a class="series-banner{% if s.cover != "" and s.cover %} series-banner--cover{% endif %}" href="{{ s.url | relative_url }}">
+    {% if s.cover != "" and s.cover %}<img class="series-banner-img" src="{{ s.cover | relative_url }}" alt="{{ s.cover_alt }}">{% endif %}
+    <span class="series-banner-text-wrap">
+    <span class="label label--accent">Series · {{ published.size }} of {{ s.parts.size }} parts published{% if s.schedule and published.size < s.parts.size %} · {{ s.schedule }}{% endif %}</span>
     <span class="series-banner-title">{{ s.title }}</span>
     <span class="series-banner-text">{{ s.question }}</span>
+    </span>
   </a>
   {% include series-list.html series=sid %}
 </section>

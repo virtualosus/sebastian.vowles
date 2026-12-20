@@ -19,6 +19,9 @@ layout: default
 {%- assign lead = items.first -%}
 {%- if lead.series -%}{%- assign lead_label = "Series" -%}{%- elsif lead.collection == "posts" -%}{%- assign lead_label = "Blog" -%}{%- else -%}{%- assign lead_label = "Project" -%}{%- endif -%}
 {%- assign lead_series = site.data.series[lead.series] -%}
+{%- assign lead_img = lead.image -%}
+{%- comment -%} To show the series cover here instead of the latest part's image, uncomment the next line. {%- endcomment -%}
+{%- comment -%}{%- if lead_series and lead_series.cover != "" and lead_series.cover -%}{%- assign lead_img = lead_series.cover -%}{%- endif -%}{%- endcomment -%}
 
 <h1 class="masthead"><span class="masthead-text">{{ site.title }}</span></h1>
 <div class="masthead-rule" aria-hidden="true"></div>
@@ -30,8 +33,8 @@ layout: default
 {% endif %}
 
 <div class="home-grid">
-  <a class="lead{% if lead.image %} lead--image{% endif %}" href="{% if lead_series %}{{ lead_series.url | relative_url }}{% else %}{{ lead.url | relative_url }}{% endif %}">
-    {% include art.html item=lead size="large" %}
+  <a class="lead{% if lead_img %} lead--image{% endif %}" href="{% if lead_series %}{{ lead_series.url | relative_url }}{% else %}{{ lead.url | relative_url }}{% endif %}">
+    {% include art.html item=lead image=lead_img size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>
       {% if lead_series %}

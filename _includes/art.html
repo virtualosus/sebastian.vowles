@@ -2,9 +2,10 @@
   The picture panel for a project or post. Uses the item's image if it has one,
   otherwise draws the decorative shapes. Pass item=… and size="large"/"small".
 {%- endcomment -%}
-{%- if include.item.image -%}
+{%- assign art_img = include.image | default: include.item.image -%}
+{%- if art_img -%}
 <div class="art art--{{ include.size | default: 'large' }} art--image">
-  <img src="{{ include.item.image | relative_url }}" alt="{{ include.item.image_alt | default: '' }}">
+  <img src="{{ art_img | relative_url }}" alt="{{ include.item.image_alt | default: '' }}">
 </div>
 {%- else -%}
 <div class="art art--{{ include.size | default: 'large' }} art--{{ include.item.art | default: 'a' }}" aria-hidden="true">

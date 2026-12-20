@@ -4,6 +4,7 @@ permalink: /blog/looking-back-at-the-future/
 kicker: A series in nine parts
 ---
 {%- assign s = site.data.series["looking-back-at-the-future"] -%}
+{% if s.cover != "" and s.cover %}<img class="series-cover" src="{{ s.cover | relative_url }}" alt="{{ s.cover_alt }}">{% endif %}
 <p class="page-intro series-question">{{ s.question }}</p>
 <p class="series-description">{{ s.description }}</p>
 {% include series-list.html series="looking-back-at-the-future" summaries=true %}
