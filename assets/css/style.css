@@ -637,3 +637,11 @@ blockquote {
 }
 .page-body .series-question { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.4; color: var(--muted); margin: 0 0 14px; }
 .page--share .page-head { margin-bottom: 0; }
+/* Phones: keep the menu on one line */
+@media (max-width: 480px) {
+  .topbar-nav { gap: 6px 14px; flex-wrap: nowrap; }
+  .topbar-nav a { font-size: 0.875rem; }
+}
+@media (max-width: 360px) {
+  .topbar-nav { flex-wrap: wrap; }
+}

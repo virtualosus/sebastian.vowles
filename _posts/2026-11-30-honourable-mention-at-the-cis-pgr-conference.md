@@ -1,4 +1,6 @@
 ---
+redirect_from:
+  - /blog/2026/12/honourable-mention-at-the-cis-pgr-conference/
 date: 2026-11-30 12:00:00 +0000
 title: An Honourable Mention at the CIS PGR Conference
 summary: >-

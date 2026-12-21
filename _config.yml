@@ -43,6 +43,7 @@ kramdown:
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 permalink: /blog/:year/:month/:title/
 future: true

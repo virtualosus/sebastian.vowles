@@ -1,4 +1,5 @@
 ---
+image: /assets/images/seb-portrait.jpg
 title: About
 permalink: /about/
 intro: I'm Seb, a PhD researcher in Glasgow working where extended reality meets generative AI.
