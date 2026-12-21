@@ -8,7 +8,7 @@
   <img src="{{ art_img | relative_url }}" alt="{{ include.item.image_alt | default: '' }}">
 </div>
 {%- else -%}
-<div class="art art--{{ include.size | default: 'large' }} art--{{ include.item.art | default: 'a' }}" aria-hidden="true">
+<div class="art art--{{ include.size | default: 'large' }} art--{{ include.variant | default: include.item.art | default: 'a' }}" aria-hidden="true">
   <span class="art-sun"></span><span class="art-dot"></span>
 </div>
 {%- endif -%}

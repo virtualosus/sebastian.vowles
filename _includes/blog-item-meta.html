@@ -1,0 +1,22 @@
+{%- comment -%}
+  For a blog-page item, works out its link, title, summary, image and label.
+  A series is shown once, dated by its newest part, and links to the series page.
+  Sets: bi_series, bi_url, bi_title, bi_summary, bi_image, bi_alt, bi_label, bi_published.
+{%- endcomment -%}
+{%- assign bi_item = include.item -%}
+{%- assign bi_series = site.data.series[bi_item.series] -%}
+{%- if bi_series -%}
+  {%- assign bi_published = site.posts | where: "series", bi_item.series -%}
+  {%- assign bi_url = bi_series.url -%}
+  {%- assign bi_title = bi_series.title -%}
+  {%- assign bi_summary = bi_series.description -%}
+  {%- if bi_series.cover != "" and bi_series.cover -%}{%- assign bi_image = bi_series.cover -%}{%- assign bi_alt = bi_series.cover_alt -%}{%- else -%}{%- assign bi_image = bi_item.image -%}{%- assign bi_alt = bi_item.image_alt -%}{%- endif -%}
+  {%- capture bi_label -%}Series · {{ bi_published.size }} of {{ bi_series.parts.size }} parts{% if bi_series.schedule and bi_published.size < bi_series.parts.size %} · {{ bi_series.schedule }}{% endif %}{%- endcapture -%}
+{%- else -%}
+  {%- assign bi_url = bi_item.url -%}
+  {%- assign bi_title = bi_item.title -%}
+  {%- assign bi_summary = bi_item.summary | default: bi_item.excerpt | strip_html -%}
+  {%- assign bi_image = bi_item.image -%}
+  {%- assign bi_alt = bi_item.image_alt -%}
+  {%- assign bi_label = "Blog" -%}
+{%- endif -%}

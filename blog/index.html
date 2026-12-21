@@ -5,49 +5,69 @@ kicker: Blog
 intro: Notes from the PhD and things I'm thinking about.
 ---
 {%- comment -%}
-  Posts that belong to a series are listed only inside their series block.
-  Everything else is listed below, newest first.
+  The newest item is shown large at the top, then everything else, newest first.
+  A series appears once (dated by its newest published part), with its parts in a dropdown.
+  A series stays hidden until its first part is published.
 {%- endcomment -%}
-{%- assign any_series = false -%}
-{%- for entry in site.data.series -%}
-{%- assign sid = entry[0] -%}
-{%- assign s = entry[1] -%}
-{%- assign published = site.posts | where: "series", sid -%}
-{%- comment -%} A series stays hidden here until its first part is published. {%- endcomment -%}
-{%- if published.size > 0 -%}
-{%- assign any_series = true -%}
-<section class="series-block">
-  <a class="series-banner{% if s.cover != "" and s.cover %} series-banner--cover{% endif %}" href="{{ s.url | relative_url }}">
-    {% if s.cover != "" and s.cover %}<img class="series-banner-img" src="{{ s.cover | relative_url }}" alt="{{ s.cover_alt }}">{% endif %}
-    <span class="series-banner-text-wrap">
-    <span class="label label--accent">Series · {{ published.size }} of {{ s.parts.size }} parts published{% if s.schedule and published.size < s.parts.size %} · {{ s.schedule }}{% endif %}</span>
-    <span class="series-banner-title">{{ s.title }}</span>
-    <span class="series-banner-text">{{ s.question }}</span>
-    </span>
-  </a>
-  <details class="series-parts">
-    <summary>Show all {{ s.parts.size }} parts</summary>
-    {% include series-list.html series=sid %}
-  </details>
-</section>
-{%- endif -%}
-{%- endfor -%}
-
 {%- assign standalone = site.posts | where_exp: "p", "p.series == nil" -%}
-{% if standalone.size > 0 %}
-{% if any_series %}<h2 class="blog-section-heading">Other posts</h2>{% endif %}
-<ol class="index-list">
-  {% for post in standalone %}
+{%- assign series_items = "" | split: "" -%}
+{%- for entry in site.data.series -%}
+  {%- assign newest_part = site.posts | where: "series", entry[0] | first -%}
+  {%- if newest_part -%}{%- assign series_items = series_items | push: newest_part -%}{%- endif -%}
+{%- endfor -%}
+{%- assign items = standalone | concat: series_items | sort: "date" | reverse -%}
+
+{%- if items.size == 0 -%}
+<p class="empty-note">The first posts are on their way. Check back soon.</p>
+{%- else -%}
+
+{%- assign lead = items.first -%}
+{%- include blog-item-meta.html item=lead -%}
+<section class="blog-lead">
+  <a class="lead{% if bi_image %} lead--image{% endif %}" href="{{ bi_url | relative_url }}">
+    {% include art.html item=lead image=bi_image size="large" %}
+    <div class="lead-text">
+      <span class="label label--accent">Latest · {{ bi_label }}</span>
+      <h2 class="lead-title">{{ bi_title }}</h2>
+      {% if bi_series %}<p class="lead-new">New: Part {{ lead.part }} · {{ lead.title }}</p>{% endif %}
+      <p class="lead-summary">{{ bi_summary | truncatewords: 45 }}</p>
+      <span class="more">{% if bi_series %}Read the series →{% else %}Read more →{% endif %}</span>
+    </div>
+  </a>
+  {% if bi_series %}
+  <details class="series-parts">
+    <summary>Show all {{ bi_series.parts.size }} parts</summary>
+    {% include series-list.html series=lead.series %}
+  </details>
+  {% endif %}
+</section>
+
+{%- if items.size > 1 -%}
+<h2 class="blog-section-heading">More posts</h2>
+<ol class="index-list index-list--thumbs blog-list">
+  {%- for item in items offset: 1 -%}
+  {%- include blog-item-meta.html item=item -%}
+  {%- assign art_cycle = "b,c,d,e,a" | split: "," -%}
+  {%- assign art_i = forloop.index0 | modulo: 5 -%}
+  {%- assign art_choice = art_cycle[art_i] -%}
   <li>
-    <a href="{{ post.url | relative_url }}">
-      <span class="index-num" aria-hidden="true"></span>
+    <a href="{{ bi_url | relative_url }}">
+      <span class="index-thumb">{% include art.html item=item image=bi_image variant=art_choice size="thumb" %}</span>
       <span class="index-body">
-        <span class="index-title">{{ post.title }}</span>
-        <span class="index-summary">{{ post.summary | default: post.excerpt | strip_html | truncatewords: 30 }}</span>
+        {% if bi_series %}<span class="label label--teal">{{ bi_label }}</span>{% endif %}
+        <span class="index-title">{{ bi_title }}</span>
+        <span class="index-summary">{{ bi_summary | truncatewords: 30 }}</span>
       </span>
-      <span class="index-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time></span>
+      <span class="index-meta"><time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %b %Y" }}</time></span>
     </a>
+    {% if bi_series %}
+    <details class="series-parts series-parts--row">
+      <summary>Show all {{ bi_series.parts.size }} parts</summary>
+      {% include series-list.html series=item.series %}
+    </details>
+    {% endif %}
   </li>
-  {% endfor %}
+  {%- endfor -%}
 </ol>
-{% endif %}
+{%- endif -%}
+{%- endif -%}

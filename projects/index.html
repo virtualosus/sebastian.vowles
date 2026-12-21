@@ -9,7 +9,6 @@ intro: Research studies, frameworks and XR builds, newest first.
   {% for p in projects %}
   <li>
     <a href="{{ p.url | relative_url }}">
-      <span class="index-num" aria-hidden="true"></span>
       <span class="index-thumb">{% include art.html item=p size="thumb" %}</span>
       <span class="index-body">
         <span class="index-title">{{ p.title }}</span>
