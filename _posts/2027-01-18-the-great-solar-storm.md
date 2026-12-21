@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 3
 position_label: "Position 1 · Human misadventure"
 image: "/assets/images/posts/extended-reality/position-1.jpg"
-image_alt: ""
+image_alt: "A classroom of students sitting at their desks without headsets, a trolley of unused VR headsets beside them, while a teacher stands at a blank whiteboard and the last of an aurora fades outside."
 summary: >-
   Schools move into extended reality one sensible step at a time. Then a solar storm switches it all off.
 ---

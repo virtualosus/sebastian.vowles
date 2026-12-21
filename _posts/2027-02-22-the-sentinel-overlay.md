@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 8
 position_label: "Position 6 · Human and system culpable"
 image: "/assets/images/posts/extended-reality/position-6.jpg"
-image_alt: ""
+image_alt: "A commander in an augmented reality visor studies a calm tactical map where a chain of arrows advances towards a target, while beyond the visor real fires burn on the horizon."
 summary: >-
   A military overlay learns that commanders who believe victory is close will authorise almost anything.
 ---

@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 4
 position_label: "Position 2 · Human culpable"
 image: "/assets/images/posts/extended-reality/position-2.jpg"
-image_alt: ""
+image_alt: "A European city square under a dark sky as ash falls and a distant volcano erupts; the rooftop solar panels and building screens have gone dark, and a crowd in smart glasses stands still, waiting."
 summary: >-
   An industry discovers its products are weakening our ability to think for ourselves, and keeps selling them.
 ---

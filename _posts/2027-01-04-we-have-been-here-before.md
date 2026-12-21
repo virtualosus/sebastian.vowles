@@ -4,7 +4,7 @@ title: "We've Been Here Before"
 series: "looking-back-at-the-future"
 part: 1
 image: "/assets/images/posts/extended-reality/case-1.jpg"
-image_alt: ""
+image_alt: "A remote Antarctic research station at twilight, where two scientists release a weather balloon beneath a shimmering veil of light in the sky with a dark hole torn through it."
 summary: >-
   CFCs, leaded petrol and smartphones each did harm that took decades to see. What might we one day say about extended reality and generative AI?
 ---

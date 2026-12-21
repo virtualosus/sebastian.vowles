@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 5
 position_label: "Position 3 · Human and system misadventure"
 image: "/assets/images/posts/extended-reality/position-3.jpg"
-image_alt: ""
+image_alt: "A young person wearing smart glasses stands alone in a vast wheat field stained with orange rust, holding a diseased stalk, with a small glowing companion light at their shoulder."
 summary: >-
   Generative companions make sure no child is ever bored. Nobody asks what boredom was for.
 ---

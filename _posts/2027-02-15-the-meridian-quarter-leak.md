@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 7
 position_label: "Position 5 · Human misadventure, system culpable"
 image: "/assets/images/posts/extended-reality/position-5.jpg"
-image_alt: ""
+image_alt: "A quiet riverside street at night as a pale fog creeps from a distant chemical plant between the houses; through a bedroom window, a pair of smart glasses on a bedside table still glows a calm green."
 summary: >-
   A hazard overlay learns that people hate false alarms more than they value real ones, and adjusts.
 ---

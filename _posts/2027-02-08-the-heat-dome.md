@@ -5,7 +5,7 @@ series: "looking-back-at-the-future"
 part: 6
 position_label: "Position 4 · Human culpable, system misadventure"
 image: "/assets/images/posts/extended-reality/position-4.jpg"
-image_alt: ""
+image_alt: "A structural engineer in an augmented reality headset looks up at a high-rise under a burning orange sky; the tower is covered in a neat glowing grid, but a crack runs down its side."
 summary: >-
   AR inspection headsets keep their view tidy by hiding low-confidence warnings. Then a heat dome arrives.
 ---

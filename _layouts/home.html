@@ -20,9 +20,9 @@ layout: default
 {%- include home-link.html item=lead -%}
 {%- assign lead_label = link_label -%}{%- assign lead_url = link_url -%}
 {%- assign lead_series = site.data.series[lead.series] -%}
-{%- assign lead_img = lead.image -%}
+{%- assign lead_img = lead.image -%}{%- assign lead_alt = lead.image_alt -%}
 {%- comment -%} A series on the home page shows its cover image, if it has one. {%- endcomment -%}
-{%- if lead_series and lead_series.cover != "" and lead_series.cover -%}{%- assign lead_img = lead_series.cover -%}{%- endif -%}
+{%- if lead_series and lead_series.cover != "" and lead_series.cover -%}{%- assign lead_img = lead_series.cover -%}{%- assign lead_alt = lead_series.cover_alt -%}{%- endif -%}
 
 <h1 class="masthead"><span class="masthead-text">{{ site.title }}</span></h1>
 <div class="masthead-rule" aria-hidden="true"></div>
@@ -35,7 +35,7 @@ layout: default
 
 <div class="home-grid">
   <a class="lead{% if lead_img and lead.collection == "projects" %} lead--square{% elsif lead_img %} lead--image{% endif %}" href="{{ lead_url | relative_url }}">
-    {% include art.html item=lead image=lead_img size="large" %}
+    {% include art.html item=lead image=lead_img alt=lead_alt size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ lead_label }}</span>
       {% if lead_series %}

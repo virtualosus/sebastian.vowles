@@ -26,7 +26,7 @@ intro: Ideas, stories and research notes from the edge of XR and AI.
 {%- include blog-item-meta.html item=lead -%}
 <section class="blog-lead">
   <a class="lead{% if bi_image %} lead--image{% endif %}" href="{{ bi_url | relative_url }}">
-    {% include art.html item=lead image=bi_image size="large" %}
+    {% include art.html item=lead image=bi_image alt=bi_alt size="large" %}
     <div class="lead-text">
       <span class="label label--accent">Latest · {{ bi_label }}</span>
       <h2 class="lead-title">{{ bi_title }}</h2>
@@ -53,7 +53,7 @@ intro: Ideas, stories and research notes from the edge of XR and AI.
   {%- assign art_choice = art_cycle[art_i] -%}
   <li>
     <a href="{{ bi_url | relative_url }}">
-      <span class="index-thumb">{% include art.html item=item image=bi_image variant=art_choice size="thumb" %}</span>
+      <span class="index-thumb">{% include art.html item=item image=bi_image alt=bi_alt variant=art_choice size="thumb" %}</span>
       <span class="index-body">
         {% if bi_series %}<span class="label label--teal">{{ bi_label }}</span>{% endif %}
         <span class="index-title">{{ bi_title }}</span>

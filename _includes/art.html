@@ -5,7 +5,7 @@
 {%- assign art_img = include.image | default: include.item.image -%}
 {%- if art_img -%}
 <div class="art art--{{ include.size | default: 'large' }} art--image">
-  <img src="{{ art_img | relative_url }}" alt="{{ include.item.image_alt | default: '' }}">
+  <img src="{{ art_img | relative_url }}" alt="{{ include.alt | default: include.item.image_alt | default: '' }}">
 </div>
 {%- else -%}
 <div class="art art--{{ include.size | default: 'large' }} art--{{ include.variant | default: include.item.art | default: 'a' }}" aria-hidden="true">
