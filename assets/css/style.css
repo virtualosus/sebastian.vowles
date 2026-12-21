@@ -512,3 +512,7 @@ blockquote {
   .item-head--square .item-head-art { width: 60%; max-width: 260px; order: -1; }
   .pub { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
 }
+/* ── Figures in posts ────────────────────────────────────── */
+.figure { margin: 36px 0; }
+.figure--diagram svg { display: block; width: 100%; max-width: 560px; height: auto; }
+.figure figcaption { margin-top: 14px; font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 640px; }
