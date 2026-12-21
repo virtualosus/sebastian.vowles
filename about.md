@@ -3,6 +3,9 @@ title: About
 permalink: /about/
 kicker: About
 intro: I'm Seb, a PhD researcher in Glasgow working where extended reality meets generative AI.
+photo: /assets/images/seb-portrait.jpg
+photo_alt: "Sebastian Vowles, smiling, in a grey jumper in a VR research lab, with a VR headset on the desk beside him"
+photo_caption: Portrait generated with AI from my own photos.
 ---
 
 I'm a PhD researcher in Computer and Information Sciences at the University of Strathclyde, supervised by Dr Pejman Saeghe. My research looks at how people can be kept safe at the intersection of extended reality and generative AI: what happens to trust, authenticity and agency when the content around us in immersive spaces is generated, personalised and delivered by AI.

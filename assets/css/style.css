@@ -614,3 +614,14 @@ blockquote {
 .share-top { justify-content: center; text-align: center; }
 .share-top-links { font-size: 1rem; }
 .share-top { padding: 16px 0 17px; }
+/* ── Pages with a photo (About) ──────────────────────────── */
+.page-columns { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); gap: 56px; align-items: start; }
+.page-photo { margin: 0; max-width: 340px; }
+.page-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.page-photo figcaption { margin-top: 10px; font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .page-columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-photo { order: -1; max-width: 280px; margin-bottom: 32px; }
+}
+.page:has(.page-columns) .page-head { max-width: none; }
+.page:has(.page-columns) .page-head > * { max-width: 900px; }
