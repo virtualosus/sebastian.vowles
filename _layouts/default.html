@@ -45,6 +45,19 @@
     </footer>
   </div>
 <script>
+  /* Share buttons: copy the link, and use the phone's own share sheet where there is one. */
+  document.querySelectorAll('.share-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var label = btn.textContent; var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = label; }, 2000); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(btn.dataset.url).then(done, function () {}); }
+    });
+  });
+  if (navigator.share) {
+    document.querySelectorAll('.share-native-item').forEach(function (li) { li.hidden = false; });
+    document.querySelectorAll('.share-native').forEach(function (btn) {
+      btn.addEventListener('click', function () { navigator.share({ title: btn.dataset.title, url: btn.dataset.url }).catch(function () {}); });
+    });
+  }
   /* Open links to other websites in a new tab. */
   document.querySelectorAll('a[href]').forEach(function (a) {
     if ((a.protocol === 'http:' || a.protocol === 'https:') && a.hostname !== location.hostname) {

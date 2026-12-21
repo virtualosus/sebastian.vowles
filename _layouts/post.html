@@ -8,9 +8,18 @@ layout: default
     {% if page.summary %}<p class="page-intro">{{ page.summary }}</p>{% endif %}
     {% if page.series %}{% include series-top.html %}{% endif %}
   </header>
-  <div class="prose">
-    {{ content }}
+  {% include share-top.html %}
+  <div class="post-columns">
+    <div class="post-main">
+      <div class="prose">
+        {{ content }}
+      </div>
+      {% include share.html %}
+      {% if page.series %}{% include series-bottom.html %}{% endif %}
+      <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+    </div>
+    <aside class="post-aside" aria-label="Latest on the site">
+      {% include latest-sidebar.html %}
+    </aside>
   </div>
-  {% if page.series %}{% include series-bottom.html %}{% endif %}
-  <p class="back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
 </article>

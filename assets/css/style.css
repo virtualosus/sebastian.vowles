@@ -560,3 +560,57 @@ blockquote {
 @media (max-width: 640px) {
   .index-list--thumbs a { grid-template-columns: minmax(0, 1fr) 84px; }
 }
+/* ── Share buttons ───────────────────────────────────────── */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: 720px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.share-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.share-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.share-btn {
+  display: inline-block; padding: 7px 14px; border: 1px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink); font: 500 0.9rem var(--sans); text-decoration: none; cursor: pointer;
+}
+.share-btn:hover, .share-btn:focus-visible { background: var(--ink); color: var(--cream); }
+/* Share band under a post's title, like the home page strapline */
+.post .item-head { margin-bottom: 0; }
+.share-top {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 18px;
+  max-width: 900px; padding: 14px 0 15px; margin-bottom: 40px; border-bottom: 1px solid var(--ink);
+  text-align: center;
+}
+.share-top-note { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); }
+.share-top-links { font-size: 0.875rem; font-weight: 500; }
+.share-top-links a { text-decoration: none; color: var(--ink); }
+.share-top-links a:hover { color: var(--accent-text); text-decoration: underline; }
+.share-top-copy { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+.share-top-copy:hover { color: var(--accent-text); text-decoration: underline; }
+/* Share band: left-aligned, full width */
+.share-top { justify-content: flex-start; text-align: left; max-width: none; }
+.share-top-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 12px; color: var(--muted); }
+.post .item-head { max-width: none; }
+.post .item-head > * { max-width: 900px; }
+
+/* ── Post: article + "Latest" column that stays in view ──── */
+.post-columns { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); gap: 56px; align-items: start; }
+.post-aside { position: sticky; top: 24px; }
+.latest-side { border-left: 1px solid var(--ink); padding-left: 28px; }
+.latest-side-heading { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.25rem; }
+.latest-side-list { list-style: none; margin: 0; padding: 0; }
+.latest-side-list li { border-bottom: 1px solid var(--line); }
+.latest-side-list a { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; text-decoration: none; }
+.latest-side-title { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; line-height: 1.25; }
+.latest-side-list a:hover .latest-side-title { color: var(--accent-text); }
+@media (max-width: 1000px) {
+  .post-columns { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .post-aside { position: static; }
+  .latest-side { border-left: 0; padding-left: 0; border-top: 4px double var(--ink); padding-top: 20px; }
+}
+/* Project pages: details, then "Latest", in a column that stays in view */
+.item-side { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 36px; }
+@media (max-width: 1000px) {
+  .item-side { position: static; }
+  .item-latest .latest-side { border-left: 0; padding-left: 0; border-top: 4px double var(--ink); padding-top: 20px; }
+}
+/* Project pages: share band under the header, like posts */
+.project .item-head { margin-bottom: 0; max-width: none; }
+.share-top { justify-content: center; text-align: center; }
+.share-top-links { font-size: 1rem; }
+.share-top { padding: 16px 0 17px; }

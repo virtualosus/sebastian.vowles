@@ -1,0 +1,30 @@
+{%- comment -%}
+  "Latest" list beside a post: the newest items on the site (posts, series and projects),
+  leaving out the post being read and its own series. A series counts once.
+{%- endcomment -%}
+{%- assign ls_standalone = site.posts | where_exp: "p", "p.series == nil" -%}
+{%- assign ls_series = "" | split: "" -%}
+{%- for entry in site.data.series -%}
+  {%- assign ls_newest = site.posts | where: "series", entry[0] | first -%}
+  {%- if ls_newest -%}{%- assign ls_series = ls_series | push: ls_newest -%}{%- endif -%}
+{%- endfor -%}
+{%- assign ls_items = site.projects | concat: ls_standalone | concat: ls_series | sort: "date" | reverse -%}
+<div class="latest-side">
+  <h2 class="latest-side-heading">Latest</h2>
+  <ol class="latest-side-list">
+    {%- assign ls_count = 0 -%}
+    {%- for item in ls_items -%}
+      {%- if ls_count >= 5 -%}{%- break -%}{%- endif -%}
+      {%- if item.url == page.url -%}{%- continue -%}{%- endif -%}
+      {%- if page.series and item.series == page.series -%}{%- continue -%}{%- endif -%}
+      {%- include home-link.html item=item -%}
+      {%- assign ls_count = ls_count | plus: 1 -%}
+    <li>
+      <a href="{{ link_url | relative_url }}">
+        <span class="label {% if link_label == "Project" %}label--gold{% elsif link_label == "Publication" %}label--teal{% else %}label--accent{% endif %}">{{ link_label }}</span>
+        <span class="latest-side-title">{{ link_title }}</span>
+      </a>
+    </li>
+    {%- endfor -%}
+  </ol>
+</div>

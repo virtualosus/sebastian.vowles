@@ -1,0 +1,8 @@
+{%- comment -%} Compact share band under the post title, styled like the home page strapline. {%- endcomment -%}
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_title = page.title -%}
+<div class="share-top" aria-label="Share this post">
+  <span class="share-top-links">
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | append: '?ref=share-linkedin' | url_encode }}">LinkedIn</a><span class="strapline-dot" aria-hidden="true"> · </span><a href="https://x.com/intent/post?text={{ share_title | url_encode | replace: '+', '%20' }}&amp;url={{ share_url | append: '?ref=share-x' | url_encode }}">X</a><span class="strapline-dot" aria-hidden="true"> · </span><a href="mailto:?subject={{ share_title | url_encode | replace: '+', '%20' }}&amp;body={{ share_url | append: '?ref=share-email' | url_encode }}">Email</a><span class="strapline-dot" aria-hidden="true"> · </span><button class="share-copy share-top-copy" type="button" data-url="{{ share_url }}" aria-label="Copy link">Link</button>
+  </span>
+</div>
