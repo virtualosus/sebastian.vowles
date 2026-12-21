@@ -27,6 +27,16 @@ The Content Authorship-Generation (CAG) continuum is a five-stage framework that
 4. **AI generation with human oversight:** AI creates, with light human monitoring.
 5. **Full AI generation and curation:** AI operates with minimal human involvement.
 
+### One photograph, five stages
+
+An everyday example makes the stages easier to picture:
+
+1. **I take a photo.** Every decision is mine.
+2. **I apply a sepia filter.** A fixed formula: the same photo always gives the same result.
+3. **An AI upscales my photo.** The AI changes it, but it's still my picture, and it can be checked first.
+4. **I ask an AI for a picture of a unicorn.** I set the brief; the AI makes the creative decisions.
+5. **An AI makes images and posts them by itself,** with nobody reviewing them.
+
 A particularly significant boundary falls between stages where content can be checked before it reaches someone and stages where it's generated at runtime, with no chance for review. The framework gives developers, platforms, policymakers and users a common language for talking about that difference.
 
 The framework was published as an extended abstract at CHI 2026 in Barcelona. It started as a way of classifying extended reality experiences, alongside the established Reality-Virtuality continuum, and has since grown into a framework that applies across XR, games, social media and creative tools.
