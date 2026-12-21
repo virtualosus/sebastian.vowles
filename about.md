@@ -1,7 +1,6 @@
 ---
 title: About
 permalink: /about/
-kicker: About
 intro: I'm Seb, a PhD researcher in Glasgow working where extended reality meets generative AI.
 photo: /assets/images/seb-portrait.jpg
 photo_alt: "Sebastian Vowles, smiling, in a grey jumper in a VR research lab, with a VR headset on the desk beside him"

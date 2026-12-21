@@ -27,7 +27,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="wrap">
     <header class="topbar{% if page.layout == 'home' %} topbar--home{% endif %}">
-      {% unless page.layout == 'home' %}<a class="topbar-home" href="{{ '/' | relative_url }}">{{ site.title }}</a>{% endunless %}
+      {% unless page.layout == 'home' %}<a class="topbar-home" href="{{ '/' | relative_url }}">Home</a>{% endunless %}
       <nav class="topbar-nav" aria-label="Main">
         {% for item in site.data.navigation %}
         <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
