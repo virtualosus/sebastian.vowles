@@ -70,3 +70,5 @@ defaults:
 
 exclude:
   - README.md
+  - SERIES-POSTING-GUIDE.md
+  - series-reminders.ics

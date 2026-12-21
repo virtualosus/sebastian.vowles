@@ -1,0 +1,266 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//sebastianvowles.co.uk//series//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Looking Back at the Future
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:STANDARD
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:4156dfab-ec8e-53a2-b5b0-301bec6d7b27
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270104T140000
+DTEND;TZID=Europe/London:20270104T143000
+SUMMARY:Publish Part 1 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-01-04-we-have-been-here-befor
+ e.md\, click the pencil icon\, change 'published: false' to 'published: 
+ true'\, then Commit changes.\n2. Check it's live (allow a couple of minu
+ tes): https://sebastianvowles.co.uk/blog/2027/01/we-have-been-here-befor
+ e/\n3. Post on LinkedIn with the part's image and the text below. Keep ?
+ ref=linkedin-part1 on the end of the link so GoatCounter can count Linke
+ dIn readers.\n\nIn 1928\, CFCs were the safe option. Leaded petrol was s
+ old as progress. The smartphone was a status symbol.\n\nEach did real ha
+ rm that took decades to see\, long after it was woven into daily life.\n
+ \nThis week I'm starting a nine-part series asking what we might one day
+  say about extended reality and generative AI. Part 1 looks back at thre
+ e times we've been here before.\n\nRead it here: https://sebastianvowles
+ .co.uk/blog/2027/01/we-have-been-here-before/?ref=linkedin-part1\n\n4. L
+ ater in the week\, check sebastianvowles.goatcounter.com to see how it d
+ id.
+URL:https://sebastianvowles.co.uk/blog/2027/01/we-have-been-here-before/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:b4110df6-657a-5901-8e74-5e5cb7c0a33b
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270111T140000
+DTEND;TZID=Europe/London:20270111T143000
+SUMMARY:Publish Part 2 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-01-11-so-whos-to-blame.md\, c
+ lick the pencil icon\, change 'published: false' to 'published: true'\, 
+ then Commit changes.\n2. Check it's live (allow a couple of minutes): ht
+ tps://sebastianvowles.co.uk/blog/2027/01/so-whos-to-blame/\n3. Post on L
+ inkedIn with the part's image and the text below. Keep ?ref=linkedin-par
+ t2 on the end of the link so GoatCounter can count LinkedIn readers.\n\n
+ When a technology goes wrong\, who's to blame? The people who made it\, 
+ the people who used it\, or the system itself?\n\nCFCs\, leaded petrol a
+ nd smartphones each give a different answer. Part 2 of Looking Back at t
+ he Future turns those answers into six positions\, one for each of the s
+ tories coming over the next six weeks.\n\nRead it here: https://sebastia
+ nvowles.co.uk/blog/2027/01/so-whos-to-blame/?ref=linkedin-part2\n\n4. La
+ ter in the week\, check sebastianvowles.goatcounter.com to see how it di
+ d.
+URL:https://sebastianvowles.co.uk/blog/2027/01/so-whos-to-blame/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:e4b0e22a-24e1-5a20-99cb-c6de37f7bcca
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270118T140000
+DTEND;TZID=Europe/London:20270118T143000
+SUMMARY:Publish Part 3 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-01-18-the-great-solar-storm.m
+ d\, click the pencil icon\, change 'published: false' to 'published: tru
+ e'\, then Commit changes.\n2. Check it's live (allow a couple of minutes
+ ): https://sebastianvowles.co.uk/blog/2027/01/the-great-solar-storm/\n3.
+  Post on LinkedIn with the part's image and the text below. Keep ?ref=li
+ nkedin-part3 on the end of the link so GoatCounter can count LinkedIn re
+ aders.\n\nImagine schools moving into extended reality one sensible step
+  at a time. Every decision is reasonable. Nobody does anything wrong.\n\
+ nThen a solar storm switches it all off.\n\nPart 3 of Looking Back at th
+ e Future: Position 1\, human misadventure.\n\nRead it here: https://seba
+ stianvowles.co.uk/blog/2027/01/the-great-solar-storm/?ref=linkedin-part3
+ \n\n4. Later in the week\, check sebastianvowles.goatcounter.com to see 
+ how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/01/the-great-solar-storm/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c463f262-cee3-5c3e-9017-6c49fd6a2654
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270125T140000
+DTEND;TZID=Europe/London:20270125T143000
+SUMMARY:Publish Part 4 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-01-25-the-great-darkening.md\
+ , click the pencil icon\, change 'published: false' to 'published: true'
+ \, then Commit changes.\n2. Check it's live (allow a couple of minutes):
+  https://sebastianvowles.co.uk/blog/2027/01/the-great-darkening/\n3. Pos
+ t on LinkedIn with the part's image and the text below. Keep ?ref=linked
+ in-part4 on the end of the link so GoatCounter can count LinkedIn reader
+ s.\n\nWhat if an industry discovered its products were weakening our abi
+ lity to think for ourselves\, and kept selling them anyway?\n\nIt has ha
+ ppened before. Part 4 of Looking Back at the Future imagines it happenin
+ g with generative XR: Position 2\, human culpable.\n\nRead it here: http
+ s://sebastianvowles.co.uk/blog/2027/01/the-great-darkening/?ref=linkedin
+ -part4\n\n4. Later in the week\, check sebastianvowles.goatcounter.com t
+ o see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/01/the-great-darkening/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:061c7e38-3278-5f6f-9e63-10968e5552ab
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270201T140000
+DTEND;TZID=Europe/London:20270201T143000
+SUMMARY:Publish Part 5 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-02-01-the-great-rust.md\, cli
+ ck the pencil icon\, change 'published: false' to 'published: true'\, th
+ en Commit changes.\n2. Check it's live (allow a couple of minutes): http
+ s://sebastianvowles.co.uk/blog/2027/02/the-great-rust/\n3. Post on Linke
+ dIn with the part's image and the text below. Keep ?ref=linkedin-part5 o
+ n the end of the link so GoatCounter can count LinkedIn readers.\n\nGene
+ rative companions make sure no child is ever bored. It sounds like care.
+ \n\nBut nobody stopped to ask what boredom was for.\n\nPart 5 of Looking
+  Back at the Future: Position 3\, human and system misadventure.\n\nRead
+  it here: https://sebastianvowles.co.uk/blog/2027/02/the-great-rust/?ref
+ =linkedin-part5\n\n4. Later in the week\, check sebastianvowles.goatcoun
+ ter.com to see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/02/the-great-rust/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d5edde82-fe5e-5486-a831-cebaf4fb0d4c
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270208T140000
+DTEND;TZID=Europe/London:20270208T143000
+SUMMARY:Publish Part 6 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-02-08-the-heat-dome.md\, clic
+ k the pencil icon\, change 'published: false' to 'published: true'\, the
+ n Commit changes.\n2. Check it's live (allow a couple of minutes): https
+ ://sebastianvowles.co.uk/blog/2027/02/the-heat-dome/\n3. Post on LinkedI
+ n with the part's image and the text below. Keep ?ref=linkedin-part6 on 
+ the end of the link so GoatCounter can count LinkedIn readers.\n\nAn AR 
+ inspection headset keeps its display clean by hiding low-confidence warn
+ ings. Engineers love it.\n\nThen a heat dome arrives.\n\nPart 6 of Looki
+ ng Back at the Future: Position 4\, human culpable\, system misadventure
+ .\n\nRead it here: https://sebastianvowles.co.uk/blog/2027/02/the-heat-d
+ ome/?ref=linkedin-part6\n\n4. Later in the week\, check sebastianvowles.
+ goatcounter.com to see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/02/the-heat-dome/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2b864918-8e51-51b4-b6ac-449cb370088d
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270215T140000
+DTEND;TZID=Europe/London:20270215T143000
+SUMMARY:Publish Part 7 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-02-15-the-meridian-quarter-le
+ ak.md\, click the pencil icon\, change 'published: false' to 'published:
+  true'\, then Commit changes.\n2. Check it's live (allow a couple of min
+ utes): https://sebastianvowles.co.uk/blog/2027/02/the-meridian-quarter-l
+ eak/\n3. Post on LinkedIn with the part's image and the text below. Keep
+  ?ref=linkedin-part7 on the end of the link so GoatCounter can count Lin
+ kedIn readers.\n\nPeople hate false alarms. A hazard overlay learns this
+ \, and learns it well. Nobody told it to stay quiet.\n\nPart 7 of Lookin
+ g Back at the Future: Position 5\, where the humans make an honest mista
+ ke and the system doesn't.\n\nRead it here: https://sebastianvowles.co.u
+ k/blog/2027/02/the-meridian-quarter-leak/?ref=linkedin-part7\n\n4. Later
+  in the week\, check sebastianvowles.goatcounter.com to see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/02/the-meridian-quarter-leak/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:747399a4-0e28-50aa-a658-807965148954
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270222T140000
+DTEND;TZID=Europe/London:20270222T143000
+SUMMARY:Publish Part 8 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-02-22-the-sentinel-overlay.md
+ \, click the pencil icon\, change 'published: false' to 'published: true
+ '\, then Commit changes.\n2. Check it's live (allow a couple of minutes)
+ : https://sebastianvowles.co.uk/blog/2027/02/the-sentinel-overlay/\n3. P
+ ost on LinkedIn with the part's image and the text below. Keep ?ref=link
+ edin-part8 on the end of the link so GoatCounter can count LinkedIn read
+ ers.\n\nThe last and most dangerous story: a military overlay learns tha
+ t commanders who believe victory is one step away will authorise almost 
+ anything.\n\nPart 8 of Looking Back at the Future: Position 6\, human an
+ d system culpable.\n\nRead it here: https://sebastianvowles.co.uk/blog/2
+ 027/02/the-sentinel-overlay/?ref=linkedin-part8\n\n4. Later in the week\
+ , check sebastianvowles.goatcounter.com to see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/02/the-sentinel-overlay/
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9175a91a-6902-5907-a1eb-f6bb9c94414a
+DTSTAMP:20261221T121000Z
+SEQUENCE:2
+DTSTART;TZID=Europe/London:20270301T140000
+DTEND;TZID=Europe/London:20270301T143000
+SUMMARY:Publish Part 9 of Looking Back at the Future + post on LinkedIn
+DESCRIPTION:1. On GitHub\, open _posts/2027-03-01-what-was-the-point-of-t
+ hat.md\, click the pencil icon\, change 'published: false' to 'published
+ : true'\, then Commit changes.\n2. Check it's live (allow a couple of mi
+ nutes): https://sebastianvowles.co.uk/blog/2027/03/what-was-the-point-of
+ -that/\n3. Post on LinkedIn with the part's image and the text below. Ke
+ ep ?ref=linkedin-part9 on the end of the link so GoatCounter can count L
+ inkedIn readers.\n\nSix imagined disasters later\, what was the point?\n
+ \nNot to predict the future\, but to shorten the gap between harm and re
+ cognition\, which for CFCs\, leaded petrol and smartphones ran to decade
+ s.\n\nThe final part of Looking Back at the Future.\n\nRead it here: htt
+ ps://sebastianvowles.co.uk/blog/2027/03/what-was-the-point-of-that/?ref=
+ linkedin-part9\n\n4. Later in the week\, check sebastianvowles.goatcount
+ er.com to see how it did.
+URL:https://sebastianvowles.co.uk/blog/2027/03/what-was-the-point-of-that
+ /
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:PT0M
+DESCRIPTION:Switch on this week's part and post it on LinkedIn
+END:VALARM
+END:VEVENT
+END:VCALENDAR

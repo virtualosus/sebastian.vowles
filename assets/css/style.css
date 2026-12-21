@@ -625,3 +625,15 @@ blockquote {
 }
 .page:has(.page-columns) .page-head { max-width: none; }
 .page:has(.page-columns) .page-head > * { max-width: 900px; }
+/* Main pages with a sidebar list */
+.page:has(.page-columns--side) .page-head { max-width: none; }
+.page:has(.page-columns--side) .page-head > * { max-width: 900px; }
+.page-columns--side .page-body { max-width: none; }
+.page-aside { position: sticky; top: 24px; }
+@media (max-width: 1000px) {
+  .page-columns--side { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .page-aside { position: static; }
+  .page-aside .latest-side { border-left: 0; padding-left: 0; border-top: 4px double var(--ink); padding-top: 20px; }
+}
+.page-body .series-question { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.4; color: var(--muted); margin: 0 0 14px; }
+.page--share .page-head { margin-bottom: 0; }

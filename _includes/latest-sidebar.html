@@ -1,6 +1,7 @@
 {%- comment -%}
-  "Latest" list beside a post: the newest items on the site (posts, series and projects),
-  leaving out the post being read and its own series. A series counts once.
+  "Latest" list beside a page: the newest items on the site, leaving out the page being read
+  and its own series. A series counts once.
+  mode="all" (default): posts, series and projects · mode="posts": blog only · mode="projects": projects only.
 {%- endcomment -%}
 {%- assign ls_standalone = site.posts | where_exp: "p", "p.series == nil" -%}
 {%- assign ls_series = "" | split: "" -%}
@@ -8,9 +9,16 @@
   {%- assign ls_newest = site.posts | where: "series", entry[0] | first -%}
   {%- if ls_newest -%}{%- assign ls_series = ls_series | push: ls_newest -%}{%- endif -%}
 {%- endfor -%}
-{%- assign ls_items = site.projects | concat: ls_standalone | concat: ls_series | sort: "date" | reverse -%}
+{%- assign ls_mode = include.mode | default: "all" -%}
+{%- if ls_mode == "posts" -%}
+  {%- assign ls_items = ls_standalone | concat: ls_series | sort: "date" | reverse -%}
+{%- elsif ls_mode == "projects" -%}
+  {%- assign ls_items = site.projects | sort: "date" | reverse -%}
+{%- else -%}
+  {%- assign ls_items = site.projects | concat: ls_standalone | concat: ls_series | sort: "date" | reverse -%}
+{%- endif -%}
 <div class="latest-side">
-  <h2 class="latest-side-heading">Latest</h2>
+  <h2 class="latest-side-heading">{{ include.heading | default: "Latest" }}</h2>
   <ol class="latest-side-list">
     {%- assign ls_count = 0 -%}
     {%- for item in ls_items -%}
@@ -18,6 +26,7 @@
       {%- if item.url == page.url -%}{%- continue -%}{%- endif -%}
       {%- if page.series and item.series == page.series -%}{%- continue -%}{%- endif -%}
       {%- include home-link.html item=item -%}
+      {%- if include.skip_publications and link_label == "Publication" -%}{%- continue -%}{%- endif -%}
       {%- assign ls_count = ls_count | plus: 1 -%}
     <li>
       <a href="{{ link_url | relative_url }}">

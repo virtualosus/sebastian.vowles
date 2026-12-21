@@ -1,12 +1,13 @@
 ---
 layout: default
 ---
-<article class="page">
+<article class="page{% if page.share %} page--share{% endif %}">
   <header class="page-head">
     {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
     <h1 class="page-title">{{ page.title }}</h1>
     {% if page.intro %}<p class="page-intro">{{ page.intro }}</p>{% endif %}
   </header>
+  {% if page.share %}{% include share-top.html %}{% endif %}
   {% if page.photo %}
   <div class="page-columns">
     <div class="page-body">
@@ -16,6 +17,15 @@ layout: default
       <img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt }}">
       {% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}
     </figure>
+  </div>
+  {% elsif page.sidebar %}
+  <div class="page-columns page-columns--side">
+    <div class="page-body">
+      {{ content }}
+    </div>
+    <aside class="page-aside" aria-label="{{ page.sidebar_heading | default: 'Latest' }}">
+      {% include latest-sidebar.html mode=page.sidebar heading=page.sidebar_heading skip_publications=page.sidebar_skip_publications %}
+    </aside>
   </div>
   {% else %}
   <div class="page-body">

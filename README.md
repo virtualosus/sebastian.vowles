@@ -51,6 +51,8 @@ Copy an entry in `_data/publications.yml`. Keep the two-space indentation exactl
 ## Publishing the "Looking Back at the Future" series
 
 The series page and navigation are already set up (`_data/series.yml`, `blog/looking-back-at-the-future/`).
-Each Monday, upload that week's part file into `_posts`. The site handles the rest: the part appears
-on the home page, Blog page and series page, and the previous part gets a "Next" link.
+All nine parts are already in `_posts`, switched off with `published: false`. Each Monday, open that
+week's file on GitHub, click the pencil icon, change it to `published: true` and commit. The site handles
+the rest: the part appears on the home page, Blog page and series page, and the previous part gets a "Next" link.
+Any post can be hidden the same way. Note the repo is public, so switched-off posts can still be read on GitHub.
 To start a later series, add another entry to `_data/series.yml` and give its posts `series:` and `part:`.
