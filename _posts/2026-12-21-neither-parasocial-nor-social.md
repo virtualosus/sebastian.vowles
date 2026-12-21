@@ -1,4 +1,5 @@
 ---
+date: 2026-12-21 10:00:00 +0000
 title: "Neither Parasocial nor Social: What Kind of Relationship Do We Have with AI?"
 summary: >-
   We keep calling relationships with AI companions "parasocial". The word doesn't

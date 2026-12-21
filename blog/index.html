@@ -8,10 +8,14 @@ intro: Notes from the PhD and things I'm thinking about.
   Posts that belong to a series are listed only inside their series block.
   Everything else is listed below, newest first.
 {%- endcomment -%}
+{%- assign any_series = false -%}
 {%- for entry in site.data.series -%}
 {%- assign sid = entry[0] -%}
 {%- assign s = entry[1] -%}
 {%- assign published = site.posts | where: "series", sid -%}
+{%- comment -%} A series stays hidden here until its first part is published. {%- endcomment -%}
+{%- if published.size > 0 -%}
+{%- assign any_series = true -%}
 <section class="series-block">
   <a class="series-banner{% if s.cover != "" and s.cover %} series-banner--cover{% endif %}" href="{{ s.url | relative_url }}">
     {% if s.cover != "" and s.cover %}<img class="series-banner-img" src="{{ s.cover | relative_url }}" alt="{{ s.cover_alt }}">{% endif %}
@@ -21,13 +25,17 @@ intro: Notes from the PhD and things I'm thinking about.
     <span class="series-banner-text">{{ s.question }}</span>
     </span>
   </a>
-  {% include series-list.html series=sid %}
+  <details class="series-parts">
+    <summary>Show all {{ s.parts.size }} parts</summary>
+    {% include series-list.html series=sid %}
+  </details>
 </section>
+{%- endif -%}
 {%- endfor -%}
 
 {%- assign standalone = site.posts | where_exp: "p", "p.series == nil" -%}
 {% if standalone.size > 0 %}
-<h2 class="blog-section-heading">Other posts</h2>
+{% if any_series %}<h2 class="blog-section-heading">Other posts</h2>{% endif %}
 <ol class="index-list">
   {% for post in standalone %}
   <li>

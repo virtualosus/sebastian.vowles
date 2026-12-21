@@ -1,4 +1,5 @@
 ---
+date: 2026-12-21 09:00:00 +0000
 title: An Honourable Mention at the CIS PGR Conference
 summary: >-
   I presented the Content Authorship-Generation continuum to staff and fellow

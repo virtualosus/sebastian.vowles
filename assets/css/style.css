@@ -516,3 +516,12 @@ blockquote {
 .figure { margin: 36px 0; }
 .figure--diagram svg { display: block; width: 100%; max-width: 560px; height: auto; }
 .figure figcaption { margin-top: 14px; font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1rem; line-height: 1.5; max-width: 640px; }
+.series-parts summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px; font-weight: 600; font-size: 0.95rem; color: var(--accent-text);
+}
+.series-parts summary::-webkit-details-marker { display: none; }
+.series-parts summary::before { content: "▸"; display: inline-block; transition: transform 0.15s ease; }
+.series-parts[open] summary::before { transform: rotate(90deg); }
+.series-parts[open] summary { margin-bottom: 12px; }
+.series-parts .series-list { border-top: 2px solid var(--ink); }
