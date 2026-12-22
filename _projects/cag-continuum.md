@@ -9,7 +9,7 @@ image: /assets/images/projects/cag-continuum.png
 image_alt: "CHI 2026 Barcelona logo"
 art: b
 role: Lead author
-with: Ian Ruthven and Pejman Saeghe, University of Strathclyde
+with: "[Ian Ruthven](https://www.linkedin.com/in/ian-ruthven-4235174/) and [Pejman Saeghe](https://www.linkedin.com/in/pejmansaeghe/), University of Strathclyde"
 links:
   - title: "Read the paper (CHI EA '26)"
     url: https://doi.org/10.1145/3772363.3798565
@@ -17,7 +17,7 @@ links:
     url: /publications/
 ---
 
-More and more of the content we see, hear and interact with is created by AI, often at the moment we experience it. But we've lacked a clear, shared way of describing *how much* of an experience is human-made and how much is generated.
+More and more of the content we see, hear and interact with is created by AI, often at the moment we experience it, yet we've lacked a clear, shared way of describing *how much* of an experience is human-made and how much is generated.
 
 The Content Authorship-Generation (CAG) continuum is a five-stage framework that fills that gap. It classifies AI-mediated systems using two organising principles: **editorial control** (who can review and approve content before you see it) and **creative agency** (who decides what that content is).
 
@@ -39,4 +39,4 @@ An everyday example makes the stages easier to picture:
 
 A particularly significant boundary falls between stages where content can be checked before it reaches someone and stages where it's generated at runtime, with no chance for review. The framework gives developers, platforms, policymakers and users a common language for talking about that difference.
 
-The framework was published as an extended abstract at CHI 2026 in Barcelona. It started as a way of classifying extended reality experiences, alongside the established Reality-Virtuality continuum, and has since grown into a framework that applies across XR, games, social media and creative tools.
+The framework was published as an extended abstract at CHI 2026 in Barcelona.

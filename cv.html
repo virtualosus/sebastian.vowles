@@ -18,7 +18,7 @@ intro: PhD researcher, XR developer and educator.
     <div>
       <h3 class="cv-role">{{ job.role }}</h3>
       <p class="cv-org">{{ job.org }}{% if job.place != "" and job.place %}, {{ job.place }}{% endif %}</p>
-      {% if job.text != "" and job.text %}<p>{{ job.text }}</p>{% endif %}
+      {% if job.text != "" and job.text %}<p>{{ job.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
     </div>
   </div>
   {% endfor %}
@@ -44,7 +44,7 @@ intro: PhD researcher, XR developer and educator.
     <p class="cv-dates"></p>
     <div>
       <h3 class="cv-role">{{ a.title }}</h3>
-      <p>{{ a.text }}</p>
+      <p>{{ a.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     </div>
   </div>
   {% endfor %}
